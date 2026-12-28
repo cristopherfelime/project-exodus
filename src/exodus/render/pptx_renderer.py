@@ -7,6 +7,7 @@ plus optional logo assets. Zero warehouse/DuckDB/dbt dependencies.
 from __future__ import annotations
 
 import io
+from datetime import date
 from pathlib import Path
 from typing import Any, ClassVar
 
@@ -661,6 +662,13 @@ class PptxRenderer:
 
     @staticmethod
     def _delta_color(kpi: KpiValue, colors: dict[str, str]) -> str:
+        if (
+            kpi.key == "discount_rate"
+            and kpi.direction == "lower_better"
+            and kpi.delta_pct is not None
+            and kpi.delta_pct >= 0.25
+        ):
+            return _ink_hex(colors["rag_amber"])
         if kpi.rag != "none":
             return _ink_hex(_rag_hex(kpi.rag, colors))
         if kpi.delta_pct is None or abs(kpi.delta_pct) < 1e-6:
@@ -1002,24 +1010,30 @@ class PptxRenderer:
             card_top + 0.24,
             3.98,
             0.28,
-            slide_model.title,
+            "Inside This Review",
             font_name=font_name,
-            size_pt=10,
-            color_hex=colors["muted"],
-            bold=True,
-        )
-        self._add_textbox(
-            slide,
-            8.60,
-            card_top + 0.58,
-            3.98,
-            0.40,
-            slide_model.client_name,
-            font_name=font_name,
-            size_pt=18,
+            size_pt=15,
             color_hex=colors["primary"],
             bold=True,
         )
+        outline = (
+            "1. Executive Summary & Blended Financial Health",
+            "2. Paid Channel Matrix, Meta & Google Deep Dives",
+            "3. SKU & Refund Health, Actions & Data Quality",
+        )
+        for index, item in enumerate(outline):
+            self._add_textbox(
+                slide,
+                8.60,
+                card_top + 0.66 + index * 0.30,
+                3.98,
+                0.26,
+                item,
+                font_name=font_name,
+                size_pt=11,
+                color_hex=colors["text"],
+            )
+        self._add_rect(slide, 8.60, card_top + 1.59, 3.98, 0.012, fill_hex=_BORDER_TABLE)
         period_range = (
             f"{payload.report_period.start_date.isoformat()} to "
             f"{payload.report_period.end_date.isoformat()}"
@@ -1027,21 +1041,10 @@ class PptxRenderer:
         self._add_textbox(
             slide,
             8.60,
-            card_top + 1.06,
+            card_top + 1.73,
             3.98,
             0.30,
             f"Reporting Window: {period_range}",
-            font_name=font_name,
-            size_pt=10.5,
-            color_hex=colors["text"],
-        )
-        self._add_textbox(
-            slide,
-            8.60,
-            card_top + 1.40,
-            3.98,
-            0.30,
-            f"Prepared by {slide_model.agency_name}",
             font_name=font_name,
             size_pt=10,
             color_hex=colors["muted"],
@@ -1821,7 +1824,7 @@ class PptxRenderer:
         callout = slide_model.callout
         sev_hex = _rag_hex(callout.severity, colors)
         callout_top = 4.70
-        callout_h = 1.60
+        callout_h = 1.12
         self._add_rect(
             slide,
             right_x,
@@ -1939,8 +1942,9 @@ class PptxRenderer:
             1.55,
             0.32,
             f"STATUS: {scorecard.overall_status.upper()}",
-            fill_hex=_ink_hex(status_hex),
-            text_hex=_WHITE,
+            fill_hex=_tint_hex(status_hex, 0.86),
+            border_hex=status_hex,
+            text_hex=_ink_hex(status_hex),
             font_name=font_name,
             size_pt=9.0,
         )
@@ -1951,7 +1955,11 @@ class PptxRenderer:
         summary_tiles = [
             ("PASSED", scorecard.counts.pass_count, colors["rag_green"]),
             ("WARNINGS", scorecard.counts.warn, colors["rag_amber"]),
-            ("ERRORS", scorecard.counts.error, colors["rag_red"]),
+            (
+                "ERRORS",
+                scorecard.counts.error,
+                colors["rag_red"] if scorecard.counts.error else "#CBD5E1",
+            ),
         ]
         for idx, (label, count, accent) in enumerate(summary_tiles):
             tx = right_x + idx * (tile_w + strip_gap)
@@ -2000,6 +2008,14 @@ class PptxRenderer:
         self._render_dq_checks_table(
             slide,
             checks=selected_checks,
+            refund_date=next(
+                (
+                    alert.scope["date"]
+                    for alert in payload.data_quality.alerts
+                    if alert.source_check_id == "assert_refund_rate_warn" and "date" in alert.scope
+                ),
+                None,
+            ),
             left=right_x,
             top=2.90,
             col_widths=[2.683, 0.78, 0.92, 0.90],
@@ -2046,7 +2062,12 @@ class PptxRenderer:
             slide,
             slide_number=8,
             footnote_ids=slide_model.footnote_ids,
-            footnotes_map=footnotes_map,
+            footnotes_map={
+                **footnotes_map,
+                "fn_dq_persistence": footnotes_map.get("fn_dq_persistence", "")
+                + " Checks: "
+                + ", ".join(check.check_id for check in selected_checks),
+            },
             payload=payload,
             font_name=font_name,
         )
@@ -2161,11 +2182,32 @@ class PptxRenderer:
             return f"{int(round(value)):,}"
         return f"{value:,.2f}"
 
+    @staticmethod
+    def _dq_label(check_id: str, refund_date: str | None) -> str:
+        labels = {
+            "assert_overlap_ratio_warn": "Cross-channel overlap ratio",
+            "assert_refund_rate_warn": "Peak daily refund rate",
+            "assert_line_item_reconciliation": "Line-item vs order subtotal recon",
+            "assert_overlap_ratio_bounds": "Overlap ratio sanity bounds",
+            "assert_refund_not_exceeding_total": "Refund vs order total cap",
+        }
+        label = labels.get(
+            check_id, check_id.removeprefix("assert_").replace("_", " ").capitalize()
+        )
+        if check_id == "assert_refund_rate_warn" and refund_date:
+            try:
+                day = date.fromisoformat(refund_date)
+            except ValueError:
+                return label
+            return f"{label} ({day:%b} {day.day})"
+        return label
+
     def _render_dq_checks_table(
         self,
         slide: Any,
         *,
         checks: list[DqCheck],
+        refund_date: str | None,
         left: float,
         top: float,
         col_widths: list[float],
@@ -2216,8 +2258,25 @@ class PptxRenderer:
             table.rows[r_idx].height = Inches(row_h)
             status_hex = _rag_hex(chk.status, colors)
             bg = _WHITE if r_idx % 2 == 1 else _SURFACE_CARD
+            observed = self._format_dq_metric(chk.observed, chk.check_id, currency=currency)
+            limit = self._format_dq_metric(chk.threshold, chk.check_id, currency=currency)
+            if chk.check_id == "assert_refund_not_exceeding_total":
+                if chk.observed is not None:
+                    observed = (
+                        f"+{observed}"
+                        if chk.observed > 0
+                        else f"{format_currency(0, currency=currency, decimals=2)} excess"
+                    )
+                if chk.threshold is not None:
+                    limit = f"<= {limit}"
             row_cells = [
-                (chk.check_id, PP_ALIGN.LEFT, False, colors["text"], bg),
+                (
+                    self._dq_label(chk.check_id, refund_date),
+                    PP_ALIGN.LEFT,
+                    False,
+                    colors["text"],
+                    bg,
+                ),
                 (
                     chk.status.upper(),
                     PP_ALIGN.CENTER,
@@ -2226,14 +2285,14 @@ class PptxRenderer:
                     _tint_hex(status_hex, 0.88),
                 ),
                 (
-                    self._format_dq_metric(chk.observed, chk.check_id, currency=currency),
+                    observed,
                     PP_ALIGN.RIGHT,
                     False,
                     colors["text"],
                     bg,
                 ),
                 (
-                    self._format_dq_metric(chk.threshold, chk.check_id, currency=currency),
+                    limit,
                     PP_ALIGN.RIGHT,
                     False,
                     colors["muted"],

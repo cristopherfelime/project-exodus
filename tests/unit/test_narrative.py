@@ -211,3 +211,13 @@ def test_provider_transport(snapshot, brand, monkeypatch):
     assert request.headers["Authorization"] == "Bearer test-only"
     assert json.loads(request.content)["model"] == "sample"
     assert b"test-only" not in request.content
+
+
+@pytest.mark.parametrize(
+    ("delta", "trend"),
+    [(0.467, "grew +46.7% MoM"), (-0.13, "declined -13.0% MoM"), (0.00001, "held flat MoM")],
+)
+def test_sales_takeaway(snapshot, brand, delta, trend):
+    snapshot.monthly_kpis[0]["mom_net_sales_delta_pct"] = delta
+    draft = DeterministicRuleEngine().compose(snapshot, brand)
+    assert draft.slide_takeaways["3"] == f"Net Sales {trend} on $92,400 in ad spend."

@@ -90,6 +90,17 @@ def test_full_cli_pipeline_matches_golden_and_renders_valid_pptx(
     assert pptx_path.is_file()
     prs = Presentation(str(pptx_path))
     assert len(prs.slides) == 8
+    google = prs.slides[5]
+    table = next(shape.table for shape in google.shapes if shape.has_table)
+    assert len(table.rows) == 6
+    assert table.cell(5, 0).text == "Total"
+    assert any("not deduplicated against Meta" in s.text for s in google.shapes if s.has_text_frame)
+    dq = prs.slides[7]
+    checks = [s.table for s in dq.shapes if s.has_table][-1]
+    values = {row.cells[0].text: [cell.text for cell in row.cells] for row in checks.rows}
+    assert values["Refund vs order total cap"][2:] == ["$0.00 excess", "<= $0.00"]
+    assert "Cross-channel overlap ratio" in values
+    assert any("assert_overlap_ratio_warn" in s.text for s in dq.shapes if s.has_text_frame)
 
     # Verify Slide 6 native OOXML chart cache exists in real rendered demo deck
     with zipfile.ZipFile(pptx_path, "r") as zf:

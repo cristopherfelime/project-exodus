@@ -1,0 +1,181 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Deck from "../components/Deck.astro";
+import Icon from "../components/Icon.astro";
+import { repo, sample, pipeline, resources } from "../data/showcase";
+
+const proof = [
+  ["slides", "100% Editable", "Native PPTX"],
+  ["dollar", "$0/client/mo", "Seat Fee"],
+  ["shield", "108 Automated", "dbt Checks"],
+  ["database", "Deterministic Synthetic Demo", "Solstice Botanics"],
+] as const;
+const channels = [
+  ["upwork", "Book on Upwork"],
+  ["contra", "Hire on Contra"],
+  ["direct", "Direct Async Inquiry (Wise USD)"],
+];
+---
+<Layout title="White-label reporting for DTC agencies">
+  <section id="deck" aria-labelledby="headline">
+    <svg class="contours" viewBox="0 0 1000 750" fill="none" preserveAspectRatio="none" aria-hidden="true">
+      {Array.from({ length: 32 }, (_, i) => (
+        <path d={`M 0 ${750 - i * 4} C 330 ${460 - i * 5}, 445 ${990 - i * 15}, 700 ${530 - i * 10} S 940 ${90 - i * 8}, 1080 ${80 - i * 6}`} />
+      ))}
+    </svg>
+    <div class="wrap hero">
+      <div class="intro">
+        <p class="eyebrow pill">White-label DTC agency reporting pipeline</p>
+        <h1 id="headline">Own Your Monthly Client Decks. <span>Zero Per-Client Seat Fees.</span></h1>
+        <p class="lead">Project Exodus turns Shopify Orders, Meta Ads and Google Ads CSV exports into an editable 8-slide PowerPoint deck. DuckDB and dbt give you a deterministic audit trail at $0 runtime cost.</p>
+        <div class="actions">
+          <a class="button" {...sample}><Icon name="download" size={20} />Download Editable Sample Deck (.pptx)</a>
+          <a class="source-link" href={repo}><Icon name="github" size={20} />Explore Code &amp; ADRs on GitHub<Icon name="external" size={16} /></a>
+        </div>
+      </div>
+      <Deck />
+    </div>
+  </section>
+  <ul class="proof wrap">
+    {proof.map(([icon, main, sub]) => (
+      <li><span class="proof-icon"><Icon name={icon} size={24} /></span><div><strong>{main}</strong> {sub}</div></li>
+    ))}
+  </ul>
+
+  <section id="economics" class="section">
+    <div class="wrap">
+      <p class="eyebrow">Economics</p>
+      <h2>What do 20 clients cost?</h2>
+      <div class="comparison">
+        <div class="cost">
+          <span>Annual seat fees at 20 clients</span>
+          <strong>~$5,000</strong>
+          <p>At $20–$25 per client per month, an agency pays $4,800–$6,000 every year.</p>
+          <div class="bar-label">AgencyAnalytics <b>$4,800–$6,000</b></div>
+          <div class="bar"></div>
+          <div class="bar-label">Project Exodus <b>$0</b></div>
+          <div class="bar zero"></div>
+        </div>
+        <div>
+          <table>
+            <caption class="sr-only">Illustrative reporting software costs in US dollars</caption>
+            <thead><tr><th scope="col">Reporting option</th><th scope="col">Pricing model</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">AgencyAnalytics</th><td>$20–$25/client/mo</td></tr>
+              <tr><th scope="row">DashThis</th><td>$139–$164/mo white-label</td></tr>
+              <tr><th scope="row">Whatagraph</th><td>$812+/mo</td></tr>
+              <tr><th scope="row">Project Exodus</th><td>One-time build, $0/client/mo seat fee</td></tr>
+            </tbody>
+          </table>
+          <p class="note">Illustrative USD benchmarks. Plans and included features vary. Seat fees exclude setup and optional maintenance.</p>
+        </div>
+      </div>
+      <ul class="ownership">
+        <li><Icon name="check" />100% editable native PowerPoint objects</li>
+        <li><Icon name="check" />Client-owned DuckDB + dbt audit trail</li>
+        <li><Icon name="check" />Run locally or on free GitHub Actions CI</li>
+      </ul>
+      <p class="note">Edit text, KPI cards, tables and the Google Ads chart in PowerPoint. The two dual-axis charts on slides 3 and 5 are embedded at 300 DPI.</p>
+    </div>
+  </section>
+
+  <section id="architecture" class="section">
+    <div class="wrap">
+      <p class="eyebrow">Architecture</p>
+      <h2>From raw exports to a reconciled deck.</h2>
+      <ol class="pipeline">
+        {pipeline.map(([icon, name, detail], i) => (
+          <li>
+            <div class="node"><Icon name={icon} size={22} /></div>
+            <div>
+              <h3>{name}</h3>
+              <p>{detail}</p>
+              {i === 2 && <code>raw → stg → int → mart</code>}
+              {i === 4 && <code>v1.0.0</code>}
+              {i === 5 && <code>PptxRenderer</code>}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="audit-heading">
+        <h3>November 2026 audit highlights</h3>
+        <span>Solstice Botanics</span>
+      </div>
+      <div class="cards audit">
+        <article>
+          <h4>Attribution reality check</h4>
+          <strong class="metric amber">1.61x <small>Overlap ratio</small></strong>
+          <p>Meta and Google claimed $395,345 against $245,728 in Shopify net sales. The pipeline flags overlap above 1.5x automatically. Use the <b>2.66x blended MER</b> for budgeting.</p>
+          <code>assert_overlap_ratio_warn</code>
+        </article>
+        <article>
+          <h4>Order-date cohort refunds</h4>
+          <strong class="metric red">23.6% <small>Allocated refund rate</small></strong>
+          <p>Matching refunds to original orders exposed a spike for <code>SB-SERUM-01</code>. Storewide refunds rose from 4.3% to 9.6%. The <b>31.75% rate on Nov 18</b> triggered a dbt warning.</p>
+          <code>assert_refund_rate_warn</code>
+        </article>
+        <article>
+          <h4>Reconciliation &amp; privacy gates</h4>
+          <strong class="metric green">106/108 <small>dbt checks passed</small></strong>
+          <p>0 hard errors and 2 calibrated warnings saved in <code>dq_failures</code>. Line items matched order subtotals with <b>0.00% drift</b> against a 0.50% cap.</p>
+          <p>Ingest hashes <code>customer_key</code> with SHA-256. No raw PII reaches Parquet or marts.</p>
+        </article>
+      </div>
+      <div class="resources">
+        {resources.map(([label, href]) => <a href={href}>{label}<Icon name="external" size={14} /></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="section">
+    <div class="wrap">
+      <p class="eyebrow">Pricing</p>
+      <h2>Choose your rollout.</h2>
+      <p class="lead">Async setup and handoff, priced in USD. You own the pipeline.</p>
+      <div class="cards plans">
+        <article>
+          <h3>Starter Pilot</h3>
+          <strong>$450 – $750</strong>
+          <ul>
+            <li>1 client workspace</li>
+            <li>White-label <code>brand.yaml</code> template</li>
+            <li>CSV onboarding checklist</li>
+            <li>Loom walkthrough and README</li>
+          </ul>
+        </article>
+        <article class="popular">
+          <span>Most Popular</span>
+          <h3>Multi-Client White-Label</h3>
+          <strong>$1,500 – $2,800</strong>
+          <ul>
+            <li>3–10 isolated <code>client_slug</code> configs</li>
+            <li>CLI and metric dictionary</li>
+            <li>Custom break-even and red, amber, green targets</li>
+            <li>30-day fix window</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Optional Maintenance</h3>
+          <strong>$150 – $400<small>/mo</small></strong>
+          <ul>
+            <li>Schema updates when Shopify, Meta or Google changes CSV headers</li>
+            <li>Seasonal chart and KPI tweaks</li>
+            <li>CI monitoring</li>
+          </ul>
+        </article>
+      </div>
+      <div class="inquiries">
+        {channels.map(([id, label]) => <button class="button" data-cta={id} aria-describedby="status">{label}</button>)}
+      </div>
+      <p id="status" class="note"><span role="status">Booking links are placeholders.</span> <a href={repo}>View the project on GitHub</a></p>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  document.querySelectorAll("[data-cta]").forEach((button) => {
+    button.addEventListener("click", () => {
+      document.querySelector("#status span")!.textContent = `${button.textContent} is not yet available. No inquiry was sent.`;
+    });
+  });
+</script>

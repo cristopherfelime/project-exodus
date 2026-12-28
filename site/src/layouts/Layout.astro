@@ -1,0 +1,76 @@
+---
+import Icon from "../components/Icon.astro";
+import { repo, sample } from "../data/showcase";
+import "../styles/global.css";
+
+interface Props { title: string }
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | Project Exodus</title>
+    <meta name="description" content="Build editable white-label PowerPoint reports from Shopify, Meta and Google Ads exports with DuckDB and dbt. Explore the eight-slide sample and audit trail." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..750&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+    <header>
+      <div class="wrap navbar">
+        <a class="brand" href="/">
+          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+            <path fill="#1f3a5f" d="M2 10 17 2l15 8-15 8z"/>
+            <path fill="#2f7a68" d="m2 17 4-2.2 11 5.9 11-5.9 4 2.2-15 8z"/>
+            <path fill="#c27803" d="m2 24 4-2.2 11 5.9 11-5.9 4 2.2-15 8z"/>
+          </svg>
+          Project Exodus
+        </a>
+        <nav id="navigation" aria-label="Main">
+          <a href="/#deck">Live Deck</a>
+          <a href="/#economics">Economics</a>
+          <a href="/#architecture">Architecture</a>
+          <a href="/#pricing">Pricing</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="github" href={repo} aria-label="Project Exodus on GitHub" title="GitHub"><Icon name="github" size={22} /></a>
+          <a class="button small" {...sample} aria-label="Download Sample .pptx"><Icon name="download" size={16} />Download<span>Sample .pptx</span></a>
+          <button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation"><Icon name="menu" size={22} /></button>
+        </div>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <div class="wrap">
+        <strong>Project Exodus</strong>
+        <span>All demo metrics use fictional Solstice Botanics data, seed <code>20261101</code>.</span>
+        <a href={repo}><Icon name="github" /> GitHub <Icon name="external" size={14} /></a>
+      </div>
+    </footer>
+    <script>
+      const menu = document.querySelector<HTMLButtonElement>(".menu")!;
+      const nav = document.querySelector("nav")!;
+      function toggleMenu(open: boolean) {
+        menu.setAttribute("aria-expanded", String(open));
+        nav.classList.toggle("open", open);
+      }
+      menu.addEventListener("click", () => {
+        const open = !nav.classList.contains("open");
+        toggleMenu(open);
+        if (open) nav.querySelector("a")!.focus();
+      });
+      document.addEventListener("click", (event) => {
+        if (!menu.contains(event.target as Node)) toggleMenu(false);
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && nav.classList.contains("open")) {
+          toggleMenu(false);
+          menu.focus();
+        }
+      });
+    </script>
+  </body>
+</html>

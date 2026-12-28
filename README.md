@@ -4,7 +4,7 @@ Self-owned, editable, white-label monthly `.pptx` reporting pipeline for E-Comme
 
 Agency reporting SaaS platforms typically charge `$20-$25/client/mo` in recurring seat fees (`~$5,000/yr` at 20 clients) while locking teams into non-editable portals. Project Exodus unifies **Shopify Orders + Meta Ads + Google Ads CSVs** into reconciled blended KPIs (`MER`, `ROAS`, `AOV`, `CAC`/`nCAC`, `Overlap Ratio`, and cohort `Refund Rate`) rendered into an **editable 8-slide PowerPoint deck** you own outright -- zero per-client seat fee.
 
-> **Repository Status (Days 4-5 Complete):** Full local & CI pipeline (`generate-demo` -> `ingest` -> `run` -> `render --strict-fonts` -> `qa-png --require-carlito`), narrative engine (`rules` + BYOK `llm` fallback), `DeckPayload v1.0.0` golden snapshot, hybrid `PptxRenderer`, and GitHub Actions CI workflow are implemented and visually verified (`132` pytest tests + 8/8 `Carlito` slide PNGs passing). Day 6 (`site/` Astro 7.x showcase) is next.
+> **Repository Status (Day 6 Complete):** Full local & CI pipeline (`generate-demo` -> `ingest` -> `run` -> `render --strict-fonts` -> `qa-png --require-carlito`), polished 8-slide `.pptx`, Node-24 GitHub Actions CI, and pure static Astro 7.x showcase (`site/` + `wrangler.jsonc`) are implemented and visually verified (`136` pytest tests passing). Day 7 (final site polish, custom domain deploy & launch kit) is next.
 
 ---
 
@@ -161,7 +161,7 @@ Root directory resolves via `--clients-root` or `EXODUS_CLIENTS_ROOT` (default `
 - [x] **Day 3 (Done):** `dbt/` medallion SQL models (`raw`, `staging`, `intermediate`, `marts`), macros (`client_parquet_source()`, `sql_compat.sql`, `export_mart_parquet()`), cross-source reconciliation & anomaly tests (`store_failures: true`), and `exodus run` + Parquet mart reader.
 - [x] **Day 4 (Done):** `NarrativeEngine` (`DeterministicRuleEngine` + `ByokLlmNarrativeAdapter` with `+-0.1%` / `+-$1` numeric fidelity check & fallback) and versioned `DeckPayload` (`schema_version: "1.0.0"`, golden snapshot).
 - [x] **Day 5 (Done):** `PptxRenderer` (native editable cards/tables/Slide-6 chart + 300-DPI Matplotlib combo charts for Slides 3 & 5), isolated LibreOffice visual QA (`exodus qa-png --require-carlito`, 8/8 PNGs verified), and `.github/workflows/ci.yml`.
-- [ ] **Day 6 (Planned):** `site/` Astro 7.x static showcase (`wrangler.jsonc`) reusing CI slide PNGs + downloadable demo `.pptx`.
+- [x] **Day 6 (Done):** Polished 8-slide executive deck visuals, Node-24-native CI action tags, and pure static Astro 7.x showcase (`site/` + `wrangler.jsonc` ready for `exodus.<domain>.me`) with interactive 8-slide carousel/lightbox and sample `.pptx` download.
 - [ ] **Day 7 (Planned):** Showcase live launch on `exodus.<domain>.me`, end-to-end QA polish, and service offer packaging.
 
 ---

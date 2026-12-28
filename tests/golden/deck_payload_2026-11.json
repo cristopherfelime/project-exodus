@@ -251,6 +251,13 @@
       "text": "Meta Platform ROAS uses Meta-reported purchase conversion value (7-day click or 1-day view) and is not deduplicated against Google or organic orders."
     },
     {
+      "footnote_id": "fn_google_attribution",
+      "slide_numbers": [
+        6
+      ],
+      "text": "Google Platform ROAS uses Google Ads reported conversion value and is not deduplicated against Meta or organic orders."
+    },
+    {
       "footnote_id": "fn_dq_persistence",
       "slide_numbers": [
         8
@@ -327,7 +334,7 @@
       "Cohort refunds 9.6%"
     ],
     "slide_takeaways": {
-      "3": "Net Sales changed +46.7% MoM on $92,400 in ad spend.",
+      "3": "Net Sales grew +46.7% MoM on $92,400 in ad spend.",
       "4": "At 1.61x overlap, use MER of 2.66x to set budgets.",
       "5": "Meta reported 4.17x ROAS against 1.67x break-even.",
       "6": "Non-Brand had the lowest Google ROAS at 2.82x.",
@@ -558,7 +565,7 @@
       ],
       "slide_number": 3,
       "slide_type": "financial_health",
-      "takeaway": "Net Sales changed +46.7% MoM on $92,400 in ad spend.",
+      "takeaway": "Net Sales grew +46.7% MoM on $92,400 in ad spend.",
       "title": "Financial & Efficiency Health"
     },
     {
@@ -832,7 +839,9 @@
           }
         ]
       },
-      "footnote_ids": [],
+      "footnote_ids": [
+        "fn_google_attribution"
+      ],
       "slide_number": 6,
       "slide_type": "google_deep_dive",
       "table": {
@@ -874,7 +883,9 @@
             "unit": "currency"
           }
         ],
-        "highlight_row_keys": [],
+        "highlight_row_keys": [
+          "Total"
+        ],
         "rows": [
           {
             "conv_value": 39313.73,
@@ -903,6 +914,13 @@
             "platform_roas": 4.252267,
             "segment": "PMax",
             "spend": 9376.7
+          },
+          {
+            "conv_value": 152125.09,
+            "cpc": 0.974438,
+            "platform_roas": 4.461722,
+            "segment": "Total",
+            "spend": 34095.6
           }
         ]
       },
@@ -1065,8 +1083,8 @@
     }
   ],
   "source_manifest_ref": {
-    "dbt_invocation_id": "a9c56184-d254-495c-b037-30407abee263",
-    "marts_exported_at": "2026-12-28T15:42:30.483800Z",
+    "dbt_invocation_id": "100c7f7c-e6a2-4f96-a30c-d910c899922b",
+    "marts_exported_at": "2026-12-28T16:29:52.478321Z",
     "path": "parquet/raw/_ingest_manifest.json",
     "sha256": "c6182b02bb43e929bcd7a9374b6ce88f1ee6b00cb6ea5a3617039f88359f2573"
   }

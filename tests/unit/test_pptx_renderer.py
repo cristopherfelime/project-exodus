@@ -957,8 +957,11 @@ def test_render_full_8_slide_pptx_and_verify_ooxml(tmp_path: Path) -> None:
     assert round(prs.slide_width.inches, 3) == 13.333
     assert round(prs.slide_height.inches, 3) == 7.500
 
-    # 1. Exact slide titles 1..8 present on slides 1..8
-    for slide_num in range(1, 9):
+    cover = _extract_slide_text(prs.slides[0])
+    assert "Inside This Review" in cover
+    assert cover.count(payload.brand.client_name) == 1
+    assert "Reporting Window: 2026-11-01 to 2026-11-30" in cover
+    for slide_num in range(2, 9):
         text = _extract_slide_text(prs.slides[slide_num - 1])
         assert EXACT_SLIDE_TITLES[slide_num] in text
 
@@ -1091,3 +1094,10 @@ def test_strict_font_enforcement(monkeypatch: pytest.MonkeyPatch) -> None:
 
     with pytest.raises(FontUnavailableError, match="Carlito"):
         configure_matplotlib_fonts(["Carlito", "Liberation Sans"], strict=True)
+
+
+def test_dq_labels_use_available_dates_and_humanize_unknown_checks() -> None:
+    label = PptxRenderer._dq_label
+    assert label("assert_refund_rate_warn", "2026-11-18") == "Peak daily refund rate (Nov 18)"
+    assert label("assert_refund_rate_warn", None) == "Peak daily refund rate"
+    assert label("assert_new_check", None) == "New check"

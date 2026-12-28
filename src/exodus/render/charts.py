@@ -152,9 +152,12 @@ def render_combo_bar_line_chart(
         for bar in bars:
             bar.set_alpha(0.92)
 
+    # Use five equal intervals for bars and the compact chart's secondary axis.
+    locator = MaxNLocator(nbins=5, steps=[1, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 8, 10])
     max_bar = max(bar_values, default=0.0)
-    ax1.set_ylim(0.0, max_bar * 1.18 if max_bar > 0 else 1.0)
-    ax1.yaxis.set_major_locator(MaxNLocator(nbins=5))
+    bar_step = locator.tick_values(0, max_bar * 1.24 if max_bar > 0 else 1.0)[1]
+    ax1.set_yticks([i * bar_step for i in range(6)])
+    ax1.set_ylim(0, 5 * bar_step)
     ax1.yaxis.set_major_formatter(
         FuncFormatter(lambda val, _pos: _format_axis_tick(val, bar_series.format, currency))
     )
@@ -163,15 +166,15 @@ def render_combo_bar_line_chart(
 
     is_wide = width_in >= 9.0
     tick_font_size = 9.5 if is_wide else 8.5
-    rotate_x = (not is_wide) and len(x_labels) >= 8
+    if not is_wide and len(x_labels) >= 8:
+        x_labels = [label.replace(" '", "\n'") for label in x_labels]
 
     ax1.set_xticks(x_positions)
     ax1.set_xticklabels(
         x_labels,
         fontsize=tick_font_size,
         color=muted,
-        rotation=30 if rotate_x else 0,
-        ha="right" if rotate_x else "center",
+        ha="center",
     )
     ax1.tick_params(axis="y", labelsize=9.5, colors=muted, length=0, pad=5)
     ax1.tick_params(axis="x", length=0, pad=5)
@@ -229,18 +232,17 @@ def render_combo_bar_line_chart(
             )
 
         if bounds_vals:
-            lo = min(bounds_vals)
-            hi = max(bounds_vals)
-            if hi <= lo:
-                ymin = max(0.0, lo * 0.7)
-                ymax = hi * 1.3 if hi > 0 else 1.0
+            lo, hi = min(bounds_vals), max(bounds_vals)
+            lower = max(0.0, lo - (hi - lo) * 0.35) if is_wide else 0.0
+            upper = max(hi * 1.10, lower + 0.5)
+            if is_wide:
+                ticks = MaxNLocator(nbins=5, steps=[1, 2, 3, 4, 5, 10]).tick_values(lower, upper)
             else:
-                span = hi - lo
-                ymin = max(0.0, lo - span * 0.35)
-                ymax = hi + span * 0.25
-            ax2.set_ylim(ymin, ymax)
+                step = locator.tick_values(0, upper)[1]
+                ticks = [i * step for i in range(6)]
+            ax2.set_yticks(ticks)
+            ax2.set_ylim(ticks[0], ticks[-1])
 
-        ax2.yaxis.set_major_locator(MaxNLocator(nbins=5))
         ax2.yaxis.set_major_formatter(
             FuncFormatter(lambda val, _pos: _format_axis_tick(val, line_series.format, currency))
         )
@@ -271,7 +273,7 @@ def render_combo_bar_line_chart(
     if is_wide:
         fig.subplots_adjust(left=0.07, right=0.93, top=0.86, bottom=0.14)
     else:
-        fig.subplots_adjust(left=0.125, right=0.875, top=0.86, bottom=0.18 if rotate_x else 0.13)
+        fig.subplots_adjust(left=0.125, right=0.875, top=0.86, bottom=0.13)
 
     buf = io.BytesIO()
     fig.savefig(buf, format="png", dpi=CHART_DPI, facecolor=bg_color)

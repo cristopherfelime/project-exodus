@@ -105,6 +105,13 @@ class DeterministicRuleEngine:
         sales = format_currency(k.get("net_sales"), currency=brand.currency)
         growth = k.get("mom_net_sales_delta_pct")
         change = format_mom_delta(growth)
+        if growth is None:
+            trend = f"were {sales}"
+        elif abs(growth) < 0.0005:
+            trend = "held flat MoM"
+        else:
+            verb = "grew" if growth > 0 else "declined"
+            trend = f"{verb} {change}"
         orders = format_integer(k.get("valid_orders"))
         order_change = format_mom_delta(k.get("mom_valid_orders_delta_pct"))
         meta = next(
@@ -244,7 +251,7 @@ class DeterministicRuleEngine:
             wins=wins or [f"{orders} valid orders"],
             risks=risks[:3] or ["Watch for duplicate ad credit"],
             slide_takeaways={
-                "3": f"Net Sales changed {change} on {spend} in ad spend.",
+                "3": f"Net Sales {trend} on {spend} in ad spend.",
                 "4": f"At {overlap} overlap, use MER of {mer} to set budgets.",
                 "5": f"Meta reported {meta_roas} ROAS against {floor} break-even.",
                 "6": google,

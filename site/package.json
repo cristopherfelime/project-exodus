@@ -1,0 +1,14 @@
+{
+  "name": "exodus-showcase",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "devDependencies": {
+    "astro": "^7.5.3",
+    "wrangler": "^4.177.0"
+  }
+}

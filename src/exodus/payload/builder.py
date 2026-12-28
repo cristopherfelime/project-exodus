@@ -227,6 +227,12 @@ def _footnotes(snapshot: MartSnapshot, brand: BrandConfig, k: Row, label: str) -
             "and is not deduplicated against Google or organic orders.",
         ),
         (
+            "fn_google_attribution",
+            [6],
+            "Google Platform ROAS uses Google Ads reported conversion value "
+            "and is not deduplicated against Meta or organic orders.",
+        ),
+        (
             "fn_dq_persistence",
             [8],
             f"dbt build checks: {dq.pass_count} passed, {dq.warn_count} warnings, "
@@ -325,6 +331,19 @@ def build_deck_payload(
         )
 
     segments = google_segments(snapshot)
+    segment_names = [row["segment"] for row in segments]
+    spend = sum(row["spend"] for row in segments)
+    revenue = sum(row["conv_value"] for row in segments)
+    clicks = sum(
+        row["clicks"] for row in snapshot.google_campaigns if row["segment"] in segment_names
+    )
+    google_total = dict(
+        segment="Total",
+        spend=spend,
+        conv_value=revenue,
+        platform_roas=revenue / spend if spend else None,
+        cpc=spend / clicks if clicks else None,
+    )
     products = [
         {**r, "units": r["units_sold"], "refund_rate": r.get("refund_rate_cohort")}
         for r in top_skus(snapshot)
@@ -386,13 +405,16 @@ def build_deck_payload(
         m.GoogleDeepDiveSlide(
             **slide(6),
             table=_table(
-                "s6_segments", ["segment", "spend", "conv_value", "platform_roas", "cpc"], segments
+                "s6_segments",
+                ["segment", "spend", "conv_value", "platform_roas", "cpc"],
+                [*segments, google_total],
+                ["Total"],
             ),
             chart=m.ChartBlock(
                 block_id="s6_roas_by_segment",
                 engine="native_pptx",
                 chart_kind="bar",
-                categories=[r["segment"] for r in segments],
+                categories=segment_names,
                 series=[
                     m.ChartSeries(
                         name="Platform ROAS",

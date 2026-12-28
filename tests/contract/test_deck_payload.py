@@ -47,7 +47,7 @@ def test_real_decks(tmp_path: Path):
             ["fn_order_date_cohort"],
             ["fn_overlap_ratio"],
             ["fn_meta_attribution"],
-            [],
+            ["fn_google_attribution"],
             ["fn_order_date_cohort", "fn_sku_refund_allocation"],
             ["fn_dq_persistence"],
         ]
@@ -73,6 +73,21 @@ def test_real_decks(tmp_path: Path):
         assert len(meta.table.rows) <= 5
         assert google.chart.engine == "native_pptx"
         assert google.chart.categories == ["Brand", "Non-Brand", "Shopping", "PMax"]
+        assert google.table.highlight_row_keys == ["Total"]
+        assert [r["segment"] for r in google.table.rows] == [*google.chart.categories, "Total"]
+        campaigns = [
+            r for r in snapshot.google_campaigns if r["segment"] in google.chart.categories
+        ]
+        spend = sum(r["spend"] for r in campaigns)
+        revenue = sum(r["platform_revenue"] for r in campaigns)
+        clicks = sum(r["clicks"] for r in campaigns)
+        assert google.table.rows[-1] == {
+            "segment": "Total",
+            "spend": round(spend, 6),
+            "conv_value": round(revenue, 6),
+            "platform_roas": round(revenue / spend, 6),
+            "cpc": round(spend / clicks, 6),
+        }
         rows = [r for r in snapshot.google_campaigns if r["segment"] == "Non-Brand"]
         assert google.chart.series[0].values[1] == round(
             sum(r["platform_revenue"] for r in rows) / sum(r["spend"] for r in rows), 6
