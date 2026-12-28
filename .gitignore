@@ -1,0 +1,69 @@
+# Local agent coordination and session logs (never commit to public repo)
+AGENTS/
+
+# Per-client workspace isolation & privacy boundary
+# Only synthetic demo inputs and config are allowed in Git.
+clients/*
+!clients/demo/
+clients/demo/*
+!clients/demo/brand.yaml
+!clients/demo/raw/
+!clients/demo/seeds/
+clients/demo/warehouse/
+clients/demo/parquet/
+clients/demo/output/
+clients_local/
+output/
+
+# Secrets & credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+
+# Warehouse & binary runtime outputs
+*.duckdb
+*.duckdb.wal
+*.duckdb.tmp
+*.parquet
+*.pptx
+*.pdf
+lo-profile-*
+
+# Python / uv / test / lint
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# dbt
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+dbt/profiles.local.yml
+
+# Node / Astro / Cloudflare Workers
+node_modules/
+site/dist/
+site/.astro/
+site/public/slides/*.png
+site/public/downloads/*.pptx
+.wrangler/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
