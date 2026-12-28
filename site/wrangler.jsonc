@@ -7,8 +7,7 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
-  // Custom domain route (uncomment and set your .me domain before production deploy):
-  // "routes": [
-  //   { "pattern": "exodus.<your-domain>.me", "custom_domain": true }
-  // ]
+  "routes": [
+    { "pattern": "exodus.felime.dev", "custom_domain": true }
+  ]
 }
