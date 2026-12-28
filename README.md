@@ -4,7 +4,7 @@ Self-owned, editable, white-label monthly `.pptx` reporting pipeline for E-Comme
 
 Agency reporting SaaS platforms typically charge `$20-$25/client/mo` in recurring seat fees (`~$5,000/yr` at 20 clients) while locking teams into non-editable portals. Project Exodus unifies **Shopify Orders + Meta Ads + Google Ads CSVs** into reconciled blended KPIs (`MER`, `ROAS`, `AOV`, `CAC`/`nCAC`, `Overlap Ratio`, and cohort `Refund Rate`) rendered into an **editable 8-slide PowerPoint deck** you own outright -- zero per-client seat fee.
 
-> **Repository Status (Day 6 Complete):** Full local & CI pipeline (`generate-demo` -> `ingest` -> `run` -> `render --strict-fonts` -> `qa-png --require-carlito`), polished 8-slide `.pptx`, Node-24 GitHub Actions CI, and pure static Astro 7.x showcase (`site/` + `wrangler.jsonc`) are implemented and visually verified (`136` pytest tests passing). Day 7 (final site polish, custom domain deploy & launch kit) is next.
+> **Repository Status (MVP Complete -- Ready for Custom Domain Deploy):** Full pipeline (`generate-demo` -> `ingest` -> `run` -> `render --strict-fonts` -> `qa-png --require-carlito`), polished 8-slide `.pptx`, Node-24 GitHub Actions CI, and pure static Astro 7.x showcase (`site/` with SVG favicon, OG/Twitter metadata, and `wrangler.jsonc`) are complete and verified (`136` pytest tests passing). Only plugging in the production `.me` custom domain route and booking URLs remains for live launch.
 
 ---
 
@@ -162,7 +162,7 @@ Root directory resolves via `--clients-root` or `EXODUS_CLIENTS_ROOT` (default `
 - [x] **Day 4 (Done):** `NarrativeEngine` (`DeterministicRuleEngine` + `ByokLlmNarrativeAdapter` with `+-0.1%` / `+-$1` numeric fidelity check & fallback) and versioned `DeckPayload` (`schema_version: "1.0.0"`, golden snapshot).
 - [x] **Day 5 (Done):** `PptxRenderer` (native editable cards/tables/Slide-6 chart + 300-DPI Matplotlib combo charts for Slides 3 & 5), isolated LibreOffice visual QA (`exodus qa-png --require-carlito`, 8/8 PNGs verified), and `.github/workflows/ci.yml`.
 - [x] **Day 6 (Done):** Polished 8-slide executive deck visuals, Node-24-native CI action tags, and pure static Astro 7.x showcase (`site/` + `wrangler.jsonc` ready for `exodus.<domain>.me`) with interactive 8-slide carousel/lightbox and sample `.pptx` download.
-- [ ] **Day 7 (Planned):** Showcase live launch on `exodus.<domain>.me`, end-to-end QA polish, and service offer packaging.
+- [x] **Day 7 (Ready for Live Domain & Booking URLs):** Site favicon, OpenGraph/Twitter Card metadata, secured external links, and private Go-To-Market launch kit complete; awaiting final `.me` custom domain route + Cloudflare deploy secrets and live booking URLs.
 
 ---
 

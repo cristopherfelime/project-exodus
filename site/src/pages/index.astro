@@ -30,7 +30,7 @@ const channels = [
         <p class="lead">Project Exodus turns Shopify Orders, Meta Ads and Google Ads CSV exports into an editable 8-slide PowerPoint deck. DuckDB and dbt give you a deterministic audit trail at $0 runtime cost.</p>
         <div class="actions">
           <a class="button" {...sample}><Icon name="download" size={20} />Download Editable Sample Deck (.pptx)</a>
-          <a class="source-link" href={repo}><Icon name="github" size={20} />Explore Code &amp; ADRs on GitHub<Icon name="external" size={16} /></a>
+          <a class="source-link" href={repo} target="_blank" rel="noopener noreferrer"><Icon name="github" size={20} />Explore Code &amp; ADRs on GitHub<Icon name="external" size={16} /></a>
         </div>
       </div>
       <Deck />
@@ -122,7 +122,7 @@ const channels = [
         </article>
       </div>
       <div class="resources">
-        {resources.map(([label, href]) => <a href={href}>{label}<Icon name="external" size={14} /></a>)}
+        {resources.map(([label, href]) => <a href={href} target="_blank" rel="noopener noreferrer">{label}<Icon name="external" size={14} /></a>)}
       </div>
     </div>
   </section>
@@ -167,7 +167,7 @@ const channels = [
       <div class="inquiries">
         {channels.map(([id, label]) => <button class="button" data-cta={id} aria-describedby="status">{label}</button>)}
       </div>
-      <p id="status" class="note"><span role="status">Booking links are placeholders.</span> <a href={repo}>View the project on GitHub</a></p>
+      <p id="status" class="note"><span role="status">Booking links are placeholders.</span> <a href={repo} target="_blank" rel="noopener noreferrer">View the project on GitHub</a></p>
     </div>
   </section>
 </Layout>

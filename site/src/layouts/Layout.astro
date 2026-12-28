@@ -3,8 +3,20 @@ import Icon from "../components/Icon.astro";
 import { repo, sample } from "../data/showcase";
 import "../styles/global.css";
 
-interface Props { title: string }
-const { title } = Astro.props;
+interface Props {
+  title: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+}
+
+const {
+  title,
+  ogImage = "/slides/slide-2.png",
+  ogImageAlt = "Solstice Botanics Executive Summary showing 46.7% sales growth and marketing efficiency below target.",
+} = Astro.props;
+const description = "Build editable white-label PowerPoint reports from Shopify, Meta and Google Ads exports with DuckDB and dbt. Explore the eight-slide sample and audit trail.";
+const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : null;
+const socialImageUrl = Astro.site ? new URL(ogImage, Astro.site).toString() : ogImage;
 ---
 <!doctype html>
 <html lang="en">
@@ -12,7 +24,23 @@ const { title } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} | Project Exodus</title>
-    <meta name="description" content="Build editable white-label PowerPoint reports from Shopify, Meta and Google Ads exports with DuckDB and dbt. Explore the eight-slide sample and audit trail." />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Project Exodus" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={socialImageUrl} />
+    <meta property="og:image:width" content="2000" />
+    <meta property="og:image:height" content="1125" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..750&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet" />
@@ -36,7 +64,7 @@ const { title } = Astro.props;
           <a href="/#pricing">Pricing</a>
         </nav>
         <div class="nav-actions">
-          <a class="github" href={repo} aria-label="Project Exodus on GitHub" title="GitHub"><Icon name="github" size={22} /></a>
+          <a class="github" href={repo} target="_blank" rel="noopener noreferrer" aria-label="Project Exodus on GitHub" title="GitHub"><Icon name="github" size={22} /></a>
           <a class="button small" {...sample} aria-label="Download Sample .pptx"><Icon name="download" size={16} />Download<span>Sample .pptx</span></a>
           <button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation"><Icon name="menu" size={22} /></button>
         </div>
@@ -47,7 +75,7 @@ const { title } = Astro.props;
       <div class="wrap">
         <strong>Project Exodus</strong>
         <span>All demo metrics use fictional Solstice Botanics data, seed <code>20261101</code>.</span>
-        <a href={repo}><Icon name="github" /> GitHub <Icon name="external" size={14} /></a>
+        <a href={repo} target="_blank" rel="noopener noreferrer"><Icon name="github" /> GitHub <Icon name="external" size={14} /></a>
       </div>
     </footer>
     <script>
