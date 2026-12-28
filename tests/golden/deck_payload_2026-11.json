@@ -1,0 +1,1073 @@
+{
+  "brand": {
+    "agency_logo_path": null,
+    "agency_name": "Northstar Growth Studio",
+    "chart_palette": [
+      "#1F3A5F",
+      "#E8A33D",
+      "#3C8D7A",
+      "#8E6C8A"
+    ],
+    "client_logo_path": null,
+    "client_name": "Solstice Botanics",
+    "colors": {
+      "accent": "#3C8D7A",
+      "background": "#FFFFFF",
+      "muted": "#6B7280",
+      "primary": "#1F3A5F",
+      "rag_amber": "#F9A825",
+      "rag_green": "#2E7D32",
+      "rag_red": "#C62828",
+      "secondary": "#E8A33D",
+      "text": "#1A1A1A"
+    },
+    "font_stack": [
+      "Carlito",
+      "Liberation Sans",
+      "Inter"
+    ],
+    "footer_text": "Prepared by Northstar Growth Studio | Confidential"
+  },
+  "client_slug": "demo",
+  "currency": "USD",
+  "data_quality": {
+    "alerts": [
+      {
+        "alert_id": "refund_rate_sku_spike",
+        "baseline": 0.096038,
+        "message": "SB-SERUM-01 cohort refunds reached 23.6% vs 9.6% storewide.",
+        "metric_key": "refund_rate_cohort",
+        "observed": 0.235601,
+        "scope": {
+          "sku": "SB-SERUM-01"
+        },
+        "severity": "warn",
+        "slide_refs": [
+          2,
+          7
+        ],
+        "source_check_id": null,
+        "threshold": 0.06
+      },
+      {
+        "alert_id": "overlap_ratio_high",
+        "baseline": 1.300354,
+        "message": "Platforms claimed 1.61x Shopify Net Sales.",
+        "metric_key": "overlap_ratio",
+        "observed": 1.608872,
+        "scope": {
+          "month": "2026-11"
+        },
+        "severity": "warn",
+        "slide_refs": [
+          4,
+          8
+        ],
+        "source_check_id": "assert_overlap_ratio_warn",
+        "threshold": 1.5
+      },
+      {
+        "alert_id": "refund_rate_daily_spike",
+        "baseline": 0.042824,
+        "message": "Daily cohort refunds peaked at 31.7%.",
+        "metric_key": "refund_rate_cohort",
+        "observed": 0.317481,
+        "scope": {
+          "month": "2026-11"
+        },
+        "severity": "warn",
+        "slide_refs": [
+          7,
+          8
+        ],
+        "source_check_id": "assert_refund_rate_warn",
+        "threshold": 0.25
+      }
+    ],
+    "scorecard": {
+      "checks": [
+        {
+          "category": "anomaly",
+          "check_id": "assert_aov_vs_trailing_median",
+          "failing_rows": 0,
+          "failures_relation": null,
+          "observed": 0.183051,
+          "status": "pass",
+          "threshold": 0.4
+        },
+        {
+          "category": "anomaly",
+          "check_id": "assert_daily_spend_dod_swing",
+          "failing_rows": 0,
+          "failures_relation": null,
+          "observed": 0.242691,
+          "status": "pass",
+          "threshold": 0.5
+        },
+        {
+          "category": "anomaly",
+          "check_id": "assert_daily_spend_non_negative_and_no_spike",
+          "failing_rows": 0,
+          "failures_relation": null,
+          "observed": 1.744429,
+          "status": "pass",
+          "threshold": 10.0
+        },
+        {
+          "category": "anomaly",
+          "check_id": "assert_daily_spend_zscore",
+          "failing_rows": 0,
+          "failures_relation": null,
+          "observed": 2.536445,
+          "status": "pass",
+          "threshold": 3.0
+        },
+        {
+          "category": "reconciliation",
+          "check_id": "assert_line_item_reconciliation",
+          "failing_rows": 0,
+          "failures_relation": null,
+          "observed": 0.0,
+          "status": "pass",
+          "threshold": 0.005
+        },
+        {
+          "category": "anomaly",
+          "check_id": "assert_mer_in_range",
+          "failing_rows": 0,
+          "failures_relation": null,
+          "observed": 2.659392,
+          "status": "pass",
+          "threshold": 10.0
+        },
+        {
+          "category": "attribution",
+          "check_id": "assert_overlap_ratio_bounds",
+          "failing_rows": 0,
+          "failures_relation": null,
+          "observed": 1.608872,
+          "status": "pass",
+          "threshold": 5.0
+        },
+        {
+          "category": "attribution",
+          "check_id": "assert_overlap_ratio_warn",
+          "failing_rows": 1,
+          "failures_relation": "dq_failures.assert_overlap_ratio_warn",
+          "observed": 1.608872,
+          "status": "warn",
+          "threshold": 1.5
+        },
+        {
+          "category": "reconciliation",
+          "check_id": "assert_refund_not_exceeding_total",
+          "failing_rows": 0,
+          "failures_relation": null,
+          "observed": -5.58,
+          "status": "pass",
+          "threshold": 0.0
+        },
+        {
+          "category": "anomaly",
+          "check_id": "assert_refund_rate_warn",
+          "failing_rows": 1,
+          "failures_relation": "dq_failures.assert_refund_rate_warn",
+          "observed": 0.317481,
+          "status": "warn",
+          "threshold": 0.25
+        },
+        {
+          "category": "coverage",
+          "check_id": "assert_reporting_month_coverage",
+          "failing_rows": 0,
+          "failures_relation": null,
+          "observed": 0.0,
+          "status": "pass",
+          "threshold": 0.0
+        },
+        {
+          "category": "attribution",
+          "check_id": "assert_unmapped_revenue_share",
+          "failing_rows": 0,
+          "failures_relation": null,
+          "observed": 0.05823,
+          "status": "pass",
+          "threshold": 0.15
+        },
+        {
+          "category": "attribution",
+          "check_id": "assert_utm_map_coverage",
+          "failing_rows": 0,
+          "failures_relation": null,
+          "observed": 0.0,
+          "status": "pass",
+          "threshold": 0.0
+        }
+      ],
+      "counts": {
+        "error": 0,
+        "pass": 106,
+        "skipped": 0,
+        "warn": 2
+      },
+      "exclusions": {
+        "direct_or_organic_share": 0.220582,
+        "null_customer_key_orders": 5,
+        "pending_orders": 21,
+        "unmapped_revenue_share": 0.05823,
+        "voided_orders": 33
+      },
+      "overall_status": "warn"
+    }
+  },
+  "footnotes": [
+    {
+      "footnote_id": "fn_order_date_cohort",
+      "slide_numbers": [
+        3,
+        7
+      ],
+      "text": "Net Sales and Refund Rate use an order-date cohort basis: refunds are assigned to the month in which the original order was placed, not the month in which the refund was processed. Net Sales equals Subtotal minus Refunded Amount and excludes shipping and taxes. Figures will differ from Shopify Analytics, which records refunds on the refund-processed date, and prior months may restate as late refunds arrive."
+    },
+    {
+      "footnote_id": "fn_sku_refund_allocation",
+      "slide_numbers": [
+        7
+      ],
+      "text": "SKU-level refunds are allocated from order-level refunds in proportion to each line item's net value."
+    },
+    {
+      "footnote_id": "fn_overlap_ratio",
+      "slide_numbers": [
+        4
+      ],
+      "text": "Overlap Ratio = (Meta Platform Revenue + Google Platform Revenue) / Shopify Net Sales = 1.61x for November 2026 (material over-attribution). Meta uses 7-day click or 1-day view and Google reports its own conversion value, so both can claim the same orders. Use Blended MER (2.66x) for budget decisions."
+    },
+    {
+      "footnote_id": "fn_meta_attribution",
+      "slide_numbers": [
+        5
+      ],
+      "text": "Meta Platform ROAS uses Meta-reported purchase conversion value (7-day click or 1-day view) and is not deduplicated against Google or organic orders."
+    },
+    {
+      "footnote_id": "fn_dq_persistence",
+      "slide_numbers": [
+        8
+      ],
+      "text": "dbt build checks: 106 passed, 2 warnings, 0 errors. Failing rows are persisted (store_failures: true) in the dq_failures schema of demo.duckdb for audit. Warnings do not block the report. Errors block rendering."
+    }
+  ],
+  "generated_at": "2026-12-01T09:00:00-05:00",
+  "narrative": {
+    "engine": "rules",
+    "engine_version": "rules-1.0.0",
+    "fallback_reason": null,
+    "fallback_used": false,
+    "headline": "Net Sales +46.7% MoM with Blended MER at 2.66x vs 3.00x target. SB-SERUM-01 refunds reached 23.6%.",
+    "impact_bullets": [
+      {
+        "metric_keys": [
+          "net_sales",
+          "valid_orders"
+        ],
+        "rag": "green",
+        "text": "Net Sales $245,728 (+46.7% MoM) on 4,112 valid orders (+57.1% MoM)."
+      },
+      {
+        "metric_keys": [
+          "refund_rate_cohort"
+        ],
+        "rag": "red",
+        "text": "SB-SERUM-01 cohort refunds reached 23.6% vs 9.6% storewide."
+      },
+      {
+        "metric_keys": [
+          "overlap_ratio",
+          "blended_mer"
+        ],
+        "rag": "amber",
+        "text": "Overlap Ratio 1.61x can double count. Use Blended MER 2.66x for budgets."
+      }
+    ],
+    "next_month_actions": [
+      {
+        "action": "Audit SB-SERUM-01 return reasons and product claims.",
+        "metric_key": "refund_rate_cohort",
+        "owner": "Operations",
+        "priority": 1,
+        "target": "<= 6.0%"
+      },
+      {
+        "action": "Run a Meta retargeting holdout to measure incremental sales.",
+        "metric_key": "overlap_ratio",
+        "owner": "Paid Social",
+        "priority": 2,
+        "target": "<= 1.50x"
+      },
+      {
+        "action": "Test tighter bids on Google Non-Brand before scaling.",
+        "metric_key": "platform_roas",
+        "owner": "Paid Search",
+        "priority": 3,
+        "target": ">= 1.67x"
+      },
+      {
+        "action": "Review weekly spend against Shopify Net Sales before scaling.",
+        "metric_key": "blended_mer",
+        "owner": "Growth",
+        "priority": 4,
+        "target": ">= 3.00x"
+      }
+    ],
+    "overall_rag": "red",
+    "risks": [
+      "SB-SERUM-01 refunds 23.6%",
+      "MER below target at 2.66x",
+      "Cohort refunds 9.6%"
+    ],
+    "slide_takeaways": {
+      "3": "Net Sales changed +46.7% MoM on $92,400 in ad spend.",
+      "4": "At 1.61x overlap, use MER of 2.66x to set budgets.",
+      "5": "Meta reported 4.17x ROAS against 1.67x break-even.",
+      "6": "Non-Brand had the lowest Google ROAS at 2.82x.",
+      "7": "SB-SERUM-01 cohort refunds reached 23.6% vs 9.6% storewide.",
+      "8": "106 passed, 2 warnings, 0 errors."
+    },
+    "wins": [
+      "Net Sales +46.7% MoM",
+      "nCAC on target at $33.36"
+    ]
+  },
+  "report_period": {
+    "comparison_month": "2026-10",
+    "comparison_type": "mom",
+    "end_date": "2026-11-30",
+    "label": "November 2026",
+    "month": "2026-11",
+    "start_date": "2026-11-01"
+  },
+  "reporting_timezone": "America/New_York",
+  "schema_version": "1.0.0",
+  "slides": [
+    {
+      "agency_name": "Northstar Growth Studio",
+      "client_name": "Solstice Botanics",
+      "footnote_ids": [],
+      "period_label": "November 2026",
+      "slide_number": 1,
+      "slide_type": "title",
+      "subtitle": "Monthly Performance Review",
+      "takeaway": null,
+      "title": "Title & Reporting Period"
+    },
+    {
+      "footnote_ids": [],
+      "impact_bullet_refs": [
+        0,
+        1,
+        2
+      ],
+      "kpis": [
+        {
+          "delta_pct": -0.164695,
+          "direction": "higher_better",
+          "format": "0.00\"x\"",
+          "key": "blended_mer",
+          "label": "Blended MER",
+          "prev_value": 3.183739,
+          "rag": "red",
+          "target": 3.0,
+          "unit": "ratio",
+          "value": 2.659392
+        },
+        {
+          "delta_pct": -0.041133,
+          "direction": "lower_better",
+          "format": "$#,##0.00",
+          "key": "blended_ncac",
+          "label": "Blended nCAC",
+          "prev_value": 34.788347,
+          "rag": "green",
+          "target": 38.0,
+          "unit": "currency",
+          "value": 33.357397
+        },
+        {
+          "delta_pct": 1.242639,
+          "direction": "lower_better",
+          "format": "0.0%",
+          "key": "refund_rate_cohort",
+          "label": "Refund Rate (Cohort)",
+          "prev_value": 0.042824,
+          "rag": "red",
+          "target": 0.06,
+          "unit": "percent",
+          "value": 0.096038
+        },
+        {
+          "delta_pct": 0.237257,
+          "direction": "lower_better",
+          "format": "0.00\"x\"",
+          "key": "overlap_ratio",
+          "label": "Overlap Ratio",
+          "prev_value": 1.300354,
+          "rag": "amber",
+          "target": 1.5,
+          "unit": "ratio",
+          "value": 1.608872
+        }
+      ],
+      "overall_rag": "red",
+      "risks_ref": "narrative.risks",
+      "slide_number": 2,
+      "slide_type": "executive_summary",
+      "takeaway": "Net Sales +46.7% MoM with Blended MER at 2.66x vs 3.00x target. SB-SERUM-01 refunds reached 23.6%.",
+      "title": "Executive Summary",
+      "wins_ref": "narrative.wins"
+    },
+    {
+      "chart": {
+        "alt_text": "Monthly Net Sales bars with Blended MER line from 2025-12 to 2026-11.",
+        "block_id": "s3_revenue_mer",
+        "categories": [
+          "2025-12",
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06",
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10",
+          "2026-11"
+        ],
+        "chart_kind": "combo_bar_line",
+        "engine": "matplotlib_300dpi",
+        "reference_label": "Target MER",
+        "reference_line": 3.0,
+        "series": [
+          {
+            "axis": "primary",
+            "format": "$#,##0",
+            "kind": "bar",
+            "name": "Net Sales",
+            "values": [
+              244605.09,
+              157075.55,
+              144187.25,
+              163349.95,
+              164131.0,
+              158820.2,
+              129877.1,
+              116018.3,
+              119545.95,
+              152839.7,
+              167464.6,
+              245727.8
+            ]
+          },
+          {
+            "axis": "secondary",
+            "format": "0.00\"x\"",
+            "kind": "line",
+            "name": "Blended MER",
+            "values": [
+              3.135963,
+              3.141509,
+              3.003903,
+              3.234654,
+              3.218256,
+              3.083888,
+              2.951752,
+              2.900458,
+              2.846329,
+              3.184161,
+              3.183739,
+              2.659392
+            ]
+          }
+        ]
+      },
+      "footnote_ids": [
+        "fn_order_date_cohort"
+      ],
+      "kpis": [
+        {
+          "delta_pct": 0.467342,
+          "direction": "higher_better",
+          "format": "$#,##0",
+          "key": "net_sales",
+          "label": "Net Sales",
+          "prev_value": 167464.6,
+          "rag": "none",
+          "target": null,
+          "unit": "currency",
+          "value": 245727.8
+        },
+        {
+          "delta_pct": 0.756654,
+          "direction": "lower_better",
+          "format": "$#,##0",
+          "key": "total_ad_spend",
+          "label": "Total Ad Spend",
+          "prev_value": 52599.98,
+          "rag": "none",
+          "target": null,
+          "unit": "currency",
+          "value": 92399.99
+        },
+        {
+          "delta_pct": -0.164695,
+          "direction": "higher_better",
+          "format": "0.00\"x\"",
+          "key": "blended_mer",
+          "label": "Blended MER",
+          "prev_value": 3.183739,
+          "rag": "red",
+          "target": 3.0,
+          "unit": "ratio",
+          "value": 2.659392
+        },
+        {
+          "delta_pct": 0.129913,
+          "direction": "lower_better",
+          "format": "$#,##0.00",
+          "key": "blended_cac",
+          "label": "Blended CAC",
+          "prev_value": 20.69236,
+          "rag": "none",
+          "target": null,
+          "unit": "currency",
+          "value": 23.380564
+        },
+        {
+          "delta_pct": -0.041133,
+          "direction": "lower_better",
+          "format": "$#,##0.00",
+          "key": "blended_ncac",
+          "label": "Blended nCAC",
+          "prev_value": 34.788347,
+          "rag": "green",
+          "target": 38.0,
+          "unit": "currency",
+          "value": 33.357397
+        }
+      ],
+      "slide_number": 3,
+      "slide_type": "financial_health",
+      "takeaway": "Net Sales changed +46.7% MoM on $92,400 in ad spend.",
+      "title": "Financial & Efficiency Health"
+    },
+    {
+      "footnote_ids": [
+        "fn_overlap_ratio"
+      ],
+      "mer_kpi_ref": "blended_mer",
+      "overlap_kpi": {
+        "delta_pct": 0.237257,
+        "direction": "lower_better",
+        "format": "0.00\"x\"",
+        "key": "overlap_ratio",
+        "label": "Overlap Ratio",
+        "prev_value": 1.300354,
+        "rag": "amber",
+        "target": 1.5,
+        "unit": "ratio",
+        "value": 1.608872
+      },
+      "slide_number": 4,
+      "slide_type": "channel_matrix",
+      "table": {
+        "block_id": "s4_matrix",
+        "columns": [
+          {
+            "align": "left",
+            "format": null,
+            "key": "channel",
+            "label": "Channel",
+            "unit": null
+          },
+          {
+            "align": "right",
+            "format": "$#,##0",
+            "key": "spend",
+            "label": "Spend",
+            "unit": "currency"
+          },
+          {
+            "align": "right",
+            "format": "$#,##0",
+            "key": "platform_revenue",
+            "label": "Platform Revenue",
+            "unit": "currency"
+          },
+          {
+            "align": "right",
+            "format": "0.00\"x\"",
+            "key": "platform_roas",
+            "label": "Platform ROAS",
+            "unit": "ratio"
+          },
+          {
+            "align": "right",
+            "format": "0.0%",
+            "key": "spend_share",
+            "label": "Spend Share",
+            "unit": "percent"
+          },
+          {
+            "align": "right",
+            "format": "0.00\"x\"",
+            "key": "break_even_roas",
+            "label": "Break-Even ROAS",
+            "unit": "ratio"
+          }
+        ],
+        "highlight_row_keys": [
+          "Total"
+        ],
+        "rows": [
+          {
+            "break_even_roas": 1.67,
+            "channel": "Meta",
+            "platform_revenue": 243219.45,
+            "platform_roas": 4.171546,
+            "spend": 58304.39,
+            "spend_share": 0.631
+          },
+          {
+            "break_even_roas": 1.67,
+            "channel": "Google",
+            "platform_revenue": 152125.09,
+            "platform_roas": 4.461722,
+            "spend": 34095.6,
+            "spend_share": 0.369
+          },
+          {
+            "break_even_roas": 1.67,
+            "channel": "Total",
+            "platform_revenue": 395344.54,
+            "platform_roas": 4.278621,
+            "spend": 92399.99,
+            "spend_share": 1
+          }
+        ]
+      },
+      "takeaway": "At 1.61x overlap, use MER of 2.66x to set budgets.",
+      "title": "Paid Channel Matrix"
+    },
+    {
+      "chart": {
+        "alt_text": "Monthly Meta Spend bars with Meta Platform ROAS line from 2025-12 to 2026-11.",
+        "block_id": "s5_meta_spend_roas",
+        "categories": [
+          "2025-12",
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06",
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10",
+          "2026-11"
+        ],
+        "chart_kind": "combo_bar_line",
+        "engine": "matplotlib_300dpi",
+        "reference_label": "Break-Even ROAS",
+        "reference_line": 1.67,
+        "series": [
+          {
+            "axis": "primary",
+            "format": "$#,##0",
+            "kind": "bar",
+            "name": "Meta Spend",
+            "values": [
+              49100.99,
+              31500.02,
+              30201.58,
+              31799.84,
+              32099.41,
+              32398.64,
+              27697.99,
+              25200.01,
+              26502.03,
+              30201.61,
+              33401.0,
+              58304.39
+            ]
+          },
+          {
+            "axis": "secondary",
+            "format": "0.00\"x\"",
+            "kind": "line",
+            "name": "Meta Platform ROAS",
+            "values": [
+              4.3651,
+              3.721806,
+              3.678544,
+              3.820869,
+              3.865763,
+              3.898758,
+              3.576922,
+              3.463881,
+              3.538008,
+              3.787297,
+              3.901362,
+              4.171546
+            ]
+          }
+        ]
+      },
+      "footnote_ids": [
+        "fn_meta_attribution"
+      ],
+      "slide_number": 5,
+      "slide_type": "meta_deep_dive",
+      "table": {
+        "block_id": "s5_top_campaigns",
+        "columns": [
+          {
+            "align": "left",
+            "format": null,
+            "key": "campaign_name",
+            "label": "Campaign",
+            "unit": null
+          },
+          {
+            "align": "right",
+            "format": "$#,##0",
+            "key": "spend",
+            "label": "Spend",
+            "unit": "currency"
+          },
+          {
+            "align": "right",
+            "format": "0.00\"x\"",
+            "key": "platform_roas",
+            "label": "Platform ROAS",
+            "unit": "ratio"
+          },
+          {
+            "align": "right",
+            "format": "0.00%",
+            "key": "ctr",
+            "label": "CTR",
+            "unit": "percent"
+          },
+          {
+            "align": "right",
+            "format": "$#,##0.00",
+            "key": "cpa",
+            "label": "CPA",
+            "unit": "currency"
+          }
+        ],
+        "highlight_row_keys": [],
+        "rows": [
+          {
+            "campaign_name": "SB - Prospecting - Advantage+ Shopping",
+            "cpa": 17.209436,
+            "ctr": 0.011822,
+            "platform_roas": 3.974005,
+            "spend": 24782.62
+          },
+          {
+            "campaign_name": "SB - Prospecting - UGC Serum",
+            "cpa": 17.490016,
+            "ctr": 0.01237,
+            "platform_roas": 3.923299,
+            "spend": 12499.24
+          },
+          {
+            "campaign_name": "BFCM 2026 - Serum Launch",
+            "cpa": 15.467672,
+            "ctr": 0.014288,
+            "platform_roas": 4.417424,
+            "spend": 12387.44
+          },
+          {
+            "campaign_name": "SB - Retargeting - DPA 30d",
+            "cpa": 14.362135,
+            "ctr": 0.01687,
+            "platform_roas": 4.745099,
+            "spend": 8635.09
+          }
+        ]
+      },
+      "takeaway": "Meta reported 4.17x ROAS against 1.67x break-even.",
+      "title": "Meta Ads Deep Dive"
+    },
+    {
+      "chart": {
+        "alt_text": "Google Ads Platform ROAS by segment.",
+        "block_id": "s6_roas_by_segment",
+        "categories": [
+          "Brand",
+          "Non-Brand",
+          "Shopping",
+          "PMax"
+        ],
+        "chart_kind": "bar",
+        "engine": "native_pptx",
+        "reference_label": null,
+        "reference_line": null,
+        "series": [
+          {
+            "axis": "primary",
+            "format": "0.00\"x\"",
+            "kind": "bar",
+            "name": "Platform ROAS",
+            "values": [
+              9.466687,
+              2.822994,
+              4.552895,
+              4.252267
+            ]
+          }
+        ]
+      },
+      "footnote_ids": [],
+      "slide_number": 6,
+      "slide_type": "google_deep_dive",
+      "table": {
+        "block_id": "s6_segments",
+        "columns": [
+          {
+            "align": "left",
+            "format": null,
+            "key": "segment",
+            "label": "Segment",
+            "unit": null
+          },
+          {
+            "align": "right",
+            "format": "$#,##0",
+            "key": "spend",
+            "label": "Spend",
+            "unit": "currency"
+          },
+          {
+            "align": "right",
+            "format": "$#,##0",
+            "key": "conv_value",
+            "label": "Conv. Value",
+            "unit": "currency"
+          },
+          {
+            "align": "right",
+            "format": "0.00\"x\"",
+            "key": "platform_roas",
+            "label": "Platform ROAS",
+            "unit": "ratio"
+          },
+          {
+            "align": "right",
+            "format": "$0.00",
+            "key": "cpc",
+            "label": "CPC",
+            "unit": "currency"
+          }
+        ],
+        "highlight_row_keys": [],
+        "rows": [
+          {
+            "conv_value": 39313.73,
+            "cpc": 0.617432,
+            "platform_roas": 9.466687,
+            "segment": "Brand",
+            "spend": 4152.85
+          },
+          {
+            "conv_value": 33773.31,
+            "cpc": 1.830704,
+            "platform_roas": 2.822994,
+            "segment": "Non-Brand",
+            "spend": 11963.65
+          },
+          {
+            "conv_value": 39165.82,
+            "cpc": 0.899644,
+            "platform_roas": 4.552895,
+            "segment": "Shopping",
+            "spend": 8602.4
+          },
+          {
+            "conv_value": 39872.23,
+            "cpc": 0.770667,
+            "platform_roas": 4.252267,
+            "segment": "PMax",
+            "spend": 9376.7
+          }
+        ]
+      },
+      "takeaway": "Non-Brand had the lowest Google ROAS at 2.82x.",
+      "title": "Google Ads Deep Dive"
+    },
+    {
+      "callout": {
+        "block_id": "s7_refund_callout",
+        "metric_keys": [
+          "refund_rate_cohort"
+        ],
+        "severity": "warn",
+        "text": "SB-SERUM-01 cohort refunds reached 23.6% vs 9.6% storewide."
+      },
+      "footnote_ids": [
+        "fn_order_date_cohort",
+        "fn_sku_refund_allocation"
+      ],
+      "promo_kpis": [
+        {
+          "delta_pct": -0.030045,
+          "direction": "higher_better",
+          "format": "$#,##0.00",
+          "key": "discounted_aov",
+          "label": "Discounted AOV",
+          "prev_value": 62.2375,
+          "rag": "none",
+          "target": null,
+          "unit": "currency",
+          "value": 60.36759
+        },
+        {
+          "delta_pct": 0.046275,
+          "direction": "higher_better",
+          "format": "$#,##0.00",
+          "key": "full_price_aov",
+          "label": "Full-Price AOV",
+          "prev_value": 68.338579,
+          "rag": "none",
+          "target": null,
+          "unit": "currency",
+          "value": 71.500943
+        },
+        {
+          "delta_pct": 1.967057,
+          "direction": "lower_better",
+          "format": "0.0%",
+          "key": "discount_rate",
+          "label": "Discount Rate",
+          "prev_value": 0.024973,
+          "rag": "none",
+          "target": null,
+          "unit": "percent",
+          "value": 0.074096
+        }
+      ],
+      "sku_table": {
+        "block_id": "s7_top_skus",
+        "columns": [
+          {
+            "align": "left",
+            "format": null,
+            "key": "sku",
+            "label": "SKU",
+            "unit": null
+          },
+          {
+            "align": "right",
+            "format": "#,##0",
+            "key": "units",
+            "label": "Units",
+            "unit": "integer"
+          },
+          {
+            "align": "right",
+            "format": "$#,##0",
+            "key": "line_item_net",
+            "label": "Net Line Sales",
+            "unit": "currency"
+          },
+          {
+            "align": "right",
+            "format": "0.0%",
+            "key": "refund_rate",
+            "label": "Refund Rate",
+            "unit": "percent"
+          }
+        ],
+        "highlight_row_keys": [
+          "SB-SERUM-01",
+          "SB-MASK-01"
+        ],
+        "rows": [
+          {
+            "line_item_net": 76749.35,
+            "refund_rate": 0.235601,
+            "sku": "SB-SERUM-01",
+            "units": 1724.0
+          },
+          {
+            "line_item_net": 69970.51,
+            "refund_rate": 0.035305,
+            "sku": "SB-KIT-01",
+            "units": 851.0
+          },
+          {
+            "line_item_net": 31292.13,
+            "refund_rate": 0.035287,
+            "sku": "SB-MOIST-01",
+            "units": 886.0
+          },
+          {
+            "line_item_net": 22128.81,
+            "refund_rate": 0.043937,
+            "sku": "SB-CLNSR-01",
+            "units": 918.0
+          },
+          {
+            "line_item_net": 20438.41,
+            "refund_rate": 0.045599,
+            "sku": "SB-EYE-01",
+            "units": 529.0
+          },
+          {
+            "line_item_net": 20222.68,
+            "refund_rate": 0.051895,
+            "sku": "SB-SPF-01",
+            "units": 683.0
+          },
+          {
+            "line_item_net": 14973.26,
+            "refund_rate": 0.032187,
+            "sku": "SB-OIL-01",
+            "units": 450.0
+          },
+          {
+            "line_item_net": 11619.97,
+            "refund_rate": 0.061337,
+            "sku": "SB-MASK-01",
+            "units": 431.0
+          }
+        ]
+      },
+      "slide_number": 7,
+      "slide_type": "product_refund_health",
+      "takeaway": "SB-SERUM-01 cohort refunds reached 23.6% vs 9.6% storewide.",
+      "title": "Product, Promo & Refund Health"
+    },
+    {
+      "action_table_ref": "narrative.next_month_actions",
+      "dq_table_ref": "data_quality.scorecard",
+      "footnote_ids": [
+        "fn_dq_persistence"
+      ],
+      "slide_number": 8,
+      "slide_type": "action_plan_dq",
+      "takeaway": "106 passed, 2 warnings, 0 errors.",
+      "title": "Next-Month Action Plan & Data-Quality Scorecard"
+    }
+  ],
+  "source_manifest_ref": {
+    "dbt_invocation_id": "a9c56184-d254-495c-b037-30407abee263",
+    "marts_exported_at": "2026-12-28T15:42:30.483800Z",
+    "path": "parquet/raw/_ingest_manifest.json",
+    "sha256": "c6182b02bb43e929bcd7a9374b6ce88f1ee6b00cb6ea5a3617039f88359f2573"
+  }
+}

@@ -1,0 +1,278 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: "3.12"
+
+      - name: Install locked dependencies
+        run: uv sync --frozen
+
+      - name: Run ruff lint
+        run: uv run ruff check .
+
+      - name: Verify ruff formatting
+        run: uv run ruff format --check .
+
+      - name: Run unit, contract, and renderer isolation tests
+        run: uv run pytest -q tests/unit tests/contract tests/test_renderer_isolation.py
+
+  pipeline:
+    needs: lint-test
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: "3.12"
+
+      - name: Install locked dependencies
+        run: uv sync --frozen
+
+      - name: Generate deterministic demo dataset
+        run: uv run exodus generate-demo --clients-root ./clients
+
+      - name: Verify committed demo config and seeds remain unchanged
+        run: git diff --exit-code clients/demo/brand.yaml clients/demo/seeds
+
+      - name: Ingest demo CSV exports into raw Parquet
+        run: uv run exodus ingest --clients-root ./clients --client demo
+
+      - name: Run DuckDB/dbt pipeline and build DeckPayload
+        run: >-
+          uv run exodus run
+          --clients-root ./clients
+          --client demo
+          --month 2026-11
+          --narrative rules
+          --skip-ingest
+
+      - name: Run integration tests
+        run: uv run pytest -q tests/integration
+
+      - name: Install metric-compatible font stack for Matplotlib combo charts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            fonts-crosextra-carlito \
+            fonts-liberation \
+            fonts-inter
+          fc-cache -f
+
+      - name: Render 8-slide PowerPoint deck (strict Carlito font check)
+        run: >-
+          uv run exodus render
+          --clients-root ./clients
+          --client demo
+          --month 2026-11
+          --strict-fonts
+
+      - name: Upload pipeline artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-outputs
+          path: |
+            clients/demo/output/deck_payload_2026-11.json
+            clients/demo/output/demo_2026-11.pptx
+            clients/demo/warehouse/dbt_target/run_results.json
+
+  visual-qa:
+    needs: pipeline
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: "3.12"
+
+      - name: Install locked dependencies
+        run: uv sync --frozen
+
+      - name: Download pipeline artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: pipeline-outputs
+          path: clients/demo
+
+      - name: Install LibreOffice, Poppler, and metric-compatible font stack
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            fonts-crosextra-carlito \
+            fonts-liberation \
+            fonts-inter \
+            libreoffice-impress \
+            poppler-utils
+          fc-cache -f
+
+      - name: Run isolated headless LibreOffice visual QA
+        run: >-
+          uv run exodus qa-png
+          --clients-root ./clients
+          --client demo
+          --month 2026-11
+          --require-carlito
+
+      - name: Upload rendered slide PNGs
+        uses: actions/upload-artifact@v4
+        with:
+          name: slide-pngs
+          path: clients/demo/output/slides/slide-*.png
+
+  site-build:
+    needs: visual-qa
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Check if Astro showcase exists
+        id: check-site
+        run: |
+          if [ -f site/package.json ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "site/package.json not found yet; skipping Astro showcase build."
+          fi
+
+      - name: Download pipeline artifacts
+        if: steps.check-site.outputs.exists == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: pipeline-outputs
+          path: clients/demo
+
+      - name: Download rendered slide PNGs
+        if: steps.check-site.outputs.exists == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: slide-pngs
+          path: clients/demo/output/slides
+
+      - name: Set up Node.js 22
+        if: steps.check-site.outputs.exists == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Copy slide PNGs and demo deck into site/public
+        if: steps.check-site.outputs.exists == 'true'
+        run: |
+          mkdir -p site/public/slides site/public/downloads
+          cp clients/demo/output/slides/slide-*.png site/public/slides/
+          cp clients/demo/output/demo_2026-11.pptx site/public/downloads/
+
+      - name: Install Astro dependencies
+        if: steps.check-site.outputs.exists == 'true'
+        run: npm ci --prefix site
+
+      - name: Build static Astro showcase
+        if: steps.check-site.outputs.exists == 'true'
+        run: npm --prefix site run build
+
+      - name: Upload static site bundle
+        if: steps.check-site.outputs.exists == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-dist
+          path: site/dist
+
+  deploy:
+    needs: site-build
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    environment: production
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Check deploy preconditions
+        id: check-deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -f site/wrangler.jsonc ] && [ -n "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping Cloudflare deploy (requires site/wrangler.jsonc and CLOUDFLARE_API_TOKEN)."
+          fi
+
+      - name: Download static site bundle
+        if: steps.check-deploy.outputs.ready == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: site-dist
+          path: site/dist
+
+      - name: Set up Node.js 22
+        if: steps.check-deploy.outputs.ready == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install lockfile-pinned Wrangler and Astro dependencies
+        if: steps.check-deploy.outputs.ready == 'true'
+        run: npm ci --prefix site
+
+      - name: Deploy static showcase to Cloudflare Workers
+        if: steps.check-deploy.outputs.ready == 'true'
+        working-directory: site
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy
+
+  dbt-oss-compat:
+    needs: pipeline
+    continue-on-error: true
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: "3.12"
+
+      - name: Non-blocking dbt-oss compatibility smoke-test slot
+        run: |
+          echo "Manual non-blocking compatibility slot for dbt-oss / dbt v2."
+          echo "Tracking upstream blockers: dbt-labs/dbt#14393 and dbt-labs/dbt#14513."
+          echo "Production CI stays pinned to dbt-core 1.x + dbt-duckdb per ADR-001."

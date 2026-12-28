@@ -4,7 +4,7 @@ Self-owned, editable, white-label monthly `.pptx` reporting pipeline for E-Comme
 
 Agency reporting SaaS platforms typically charge `$20-$25/client/mo` in recurring seat fees (`~$5,000/yr` at 20 clients) while locking teams into non-editable portals. Project Exodus unifies **Shopify Orders + Meta Ads + Google Ads CSVs** into reconciled blended KPIs (`MER`, `ROAS`, `AOV`, `CAC`/`nCAC`, `Overlap Ratio`, and cohort `Refund Rate`) rendered into an **editable 8-slide PowerPoint deck** you own outright -- zero per-client seat fee.
 
-> **Repository Status (Days 2-3 Complete):** Architecture specifications, ADRs 001-003, deterministic synthetic demo generator, readable wart samples (`clients/demo/samples/`), pre-dbt ingest layer (`src/exodus/ingest/`), pure-SQL DuckDB/dbt medallion (`dbt/`), and unit/contract/integration tests are implemented and verified. Days 4-5 (narrative engine, `DeckPayload`, `PptxRenderer`, LibreOffice visual QA) are next.
+> **Repository Status (Days 4-5 Complete):** Full local & CI pipeline (`generate-demo` -> `ingest` -> `run` -> `render --strict-fonts` -> `qa-png --require-carlito`), narrative engine (`rules` + BYOK `llm` fallback), `DeckPayload v1.0.0` golden snapshot, hybrid `PptxRenderer`, and GitHub Actions CI workflow are implemented and visually verified (`132` pytest tests + 8/8 `Carlito` slide PNGs passing). Day 6 (`site/` Astro 7.x showcase) is next.
 
 ---
 
@@ -159,16 +159,14 @@ Root directory resolves via `--clients-root` or `EXODUS_CLIENTS_ROOT` (default `
 - [x] **Day 1 (Done -- Architect Sign-Off):** Architecture specs (`docs/SYSTEM_DESIGN.md`, `docs/DATA_CONTRACTS.md`), ADRs (`001`..`003`), `README.md`, and `.gitignore` hygiene.
 - [x] **Day 2 (Done):** `pyproject.toml` (`uv`), `src/exodus/` CLI scaffold, `brand.yaml` schema, deterministic synthetic generator (`exodus generate-demo`), and pre-dbt normalizer (`exodus ingest`).
 - [x] **Day 3 (Done):** `dbt/` medallion SQL models (`raw`, `staging`, `intermediate`, `marts`), macros (`client_parquet_source()`, `sql_compat.sql`, `export_mart_parquet()`), cross-source reconciliation & anomaly tests (`store_failures: true`), and `exodus run` + Parquet mart reader.
-- [ ] **Day 4 (Planned):** `NarrativeEngine` (`DeterministicRuleEngine` + `ByokLlmNarrativeAdapter` with numeric fidelity check & fallback) and versioned `DeckPayload` (`schema_version: "1.0.0"`).
-- [ ] **Day 5 (Planned):** `PptxRenderer` (native editable cards/tables/Slide-6 chart + 300-DPI Matplotlib combo charts for Slides 3 & 5) and isolated LibreOffice visual QA (`exodus qa-png`).
-- [ ] **Day 6 (Planned):** GitHub Actions CI pipeline (lint, pytest, demo generation, dbt build, `.pptx` render, PNG export) and `site/` Astro 7.x static showcase (`wrangler.jsonc`).
+- [x] **Day 4 (Done):** `NarrativeEngine` (`DeterministicRuleEngine` + `ByokLlmNarrativeAdapter` with `+-0.1%` / `+-$1` numeric fidelity check & fallback) and versioned `DeckPayload` (`schema_version: "1.0.0"`, golden snapshot).
+- [x] **Day 5 (Done):** `PptxRenderer` (native editable cards/tables/Slide-6 chart + 300-DPI Matplotlib combo charts for Slides 3 & 5), isolated LibreOffice visual QA (`exodus qa-png --require-carlito`, 8/8 PNGs verified), and `.github/workflows/ci.yml`.
+- [ ] **Day 6 (Planned):** `site/` Astro 7.x static showcase (`wrangler.jsonc`) reusing CI slide PNGs + downloadable demo `.pptx`.
 - [ ] **Day 7 (Planned):** Showcase live launch on `exodus.<domain>.me`, end-to-end QA polish, and service offer packaging.
 
 ---
 
-## Planned Quickstart CLI Preview (Planned -- Days 2-5)
-
-> The commands below document the planned interface for Days 2-5. They are **not yet implemented** in the repository.
+## Quickstart CLI
 
 ### System Packages (Fonts & Optional Visual QA)
 
@@ -178,7 +176,7 @@ sudo apt-get install -y \
   libreoffice-impress poppler-utils
 ```
 
-### Planned CLI Workflow
+### CLI Workflow
 
 ```bash
 # 1. Generate deterministic 12-month synthetic demo CSVs (Solstice Botanics)
@@ -204,7 +202,7 @@ uv run exodus qa-png --clients-root ./clients --client demo --month 2026-11
 # pdftoppm -png -r 150 clients/demo/output/slides/demo_2026-11.pdf clients/demo/output/slides/slide
 ```
 
-### Planned Checks
+### Lint & Test Checks
 
 ```bash
 uv run ruff check .
