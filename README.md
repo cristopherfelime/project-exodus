@@ -4,7 +4,7 @@ Self-owned, editable, white-label monthly `.pptx` reporting pipeline for E-Comme
 
 Agency reporting SaaS platforms typically charge `$20-$25/client/mo` in recurring seat fees (`~$5,000/yr` at 20 clients) while locking teams into non-editable portals. Project Exodus unifies **Shopify Orders + Meta Ads + Google Ads CSVs** into reconciled blended KPIs (`MER`, `ROAS`, `AOV`, `CAC`/`nCAC`, `Overlap Ratio`, and cohort `Refund Rate`) rendered into an **editable 8-slide PowerPoint deck** you own outright -- zero per-client seat fee.
 
-> **Repository Status (Day 1 Complete):** Architecture specifications, data contracts, and ADRs 001-003 are accepted. Implementation for Days 2-3 (Python pipeline, synthetic demo generator, DuckDB/dbt medallion) is next.
+> **Repository Status (Days 2-3 Complete):** Architecture specifications, ADRs 001-003, deterministic synthetic demo generator, readable wart samples (`clients/demo/samples/`), pre-dbt ingest layer (`src/exodus/ingest/`), pure-SQL DuckDB/dbt medallion (`dbt/`), and unit/contract/integration tests are implemented and verified. Days 4-5 (narrative engine, `DeckPayload`, `PptxRenderer`, LibreOffice visual QA) are next.
 
 ---
 
@@ -145,19 +145,20 @@ Root directory resolves via `--clients-root` or `EXODUS_CLIENTS_ROOT` (default `
 
 ## Privacy & Synthetic-Only Data Guarantee
 
-- **Only synthetic demo data is committed to Git** under `clients/demo/`.
+- **Only synthetic demo config, mapping seed, and compact wart samples are committed to Git** under `clients/demo/` ([brand.yaml](clients/demo/brand.yaml), [campaign_utm_map.csv](clients/demo/seeds/campaign_utm_map.csv), and readable samples under `clients/demo/samples/`: [shopify_orders_sample.csv](clients/demo/samples/shopify_orders_sample.csv), [meta_ads_sample.csv](clients/demo/samples/meta_ads_sample.csv), [google_ads_sample.csv](clients/demo/samples/google_ads_sample.csv)). Full 12-month `clients/demo/raw/*.csv` files are gitignored and regenerated deterministically via `exodus generate-demo`.
 - The demo workspace models fictional DTC brand **Solstice Botanics** reported by fictional white-label agency **Northstar Growth Studio** (`client_slug: "demo"`, currency `USD`, reporting timezone `America/New_York`, 12-month window `2025-12`..`2026-11`, default flagship month `2026-11` vs. `2026-10`, deterministic PRNG seed `20261101`).
 - **Real client data never enters Git.** Store real client workspaces outside the repository using `--clients-root` / `EXODUS_CLIENTS_ROOT`, or inside a gitignored `./clients_local/` directory.
 - Internal local planning docs under `AGENTS/` are strictly gitignored and never published.
 - No raw customer PII enters dbt marts or optional BYOK LLM prompts; customer-level acquisition metrics operate exclusively on SHA-256 `customer_key`.
+- **Supported local platforms:** Linux, WSL2 Ubuntu, and macOS (per-client advisory locking uses POSIX `fcntl`).
 
 ---
 
 ## Day 1-7 Build Checklist
 
 - [x] **Day 1 (Done -- Architect Sign-Off):** Architecture specs (`docs/SYSTEM_DESIGN.md`, `docs/DATA_CONTRACTS.md`), ADRs (`001`..`003`), `README.md`, and `.gitignore` hygiene.
-- [ ] **Day 2 (Planned):** `pyproject.toml` (`uv`), `src/exodus/` CLI scaffold, `brand.yaml` schema, deterministic synthetic generator (`exodus generate-demo`), and pre-dbt normalizer (`exodus ingest`).
-- [ ] **Day 3 (Planned):** `dbt/` medallion SQL models (`raw`, `staging`, `intermediate`, `marts`), macros (`client_parquet_source()`, `sql_compat.sql`), cross-source reconciliation & anomaly tests (`store_failures: true`).
+- [x] **Day 2 (Done):** `pyproject.toml` (`uv`), `src/exodus/` CLI scaffold, `brand.yaml` schema, deterministic synthetic generator (`exodus generate-demo`), and pre-dbt normalizer (`exodus ingest`).
+- [x] **Day 3 (Done):** `dbt/` medallion SQL models (`raw`, `staging`, `intermediate`, `marts`), macros (`client_parquet_source()`, `sql_compat.sql`, `export_mart_parquet()`), cross-source reconciliation & anomaly tests (`store_failures: true`), and `exodus run` + Parquet mart reader.
 - [ ] **Day 4 (Planned):** `NarrativeEngine` (`DeterministicRuleEngine` + `ByokLlmNarrativeAdapter` with numeric fidelity check & fallback) and versioned `DeckPayload` (`schema_version: "1.0.0"`).
 - [ ] **Day 5 (Planned):** `PptxRenderer` (native editable cards/tables/Slide-6 chart + 300-DPI Matplotlib combo charts for Slides 3 & 5) and isolated LibreOffice visual QA (`exodus qa-png`).
 - [ ] **Day 6 (Planned):** GitHub Actions CI pipeline (lint, pytest, demo generation, dbt build, `.pptx` render, PNG export) and `site/` Astro 7.x static showcase (`wrangler.jsonc`).

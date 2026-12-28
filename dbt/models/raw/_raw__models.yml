@@ -1,0 +1,47 @@
+version: 2
+models:
+  - name: raw_shopify_orders
+    columns:
+      - name: _source_row_num
+        data_tests:
+          - not_null
+          - unique
+
+  - name: raw_meta_ads
+    columns:
+      - name: _source_row_num
+        data_tests:
+          - not_null
+          - unique
+
+  - name: raw_google_ads
+    columns:
+      - name: _source_row_num
+        data_tests:
+          - not_null
+          - unique
+
+  - name: raw_campaign_utm_map
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [channel, utm_campaign_norm]
+    columns:
+      - name: channel
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [meta, google]
+      - name: utm_campaign_norm
+        data_tests:
+          - not_null
+      - name: platform_campaign_id
+        data_tests:
+          - not_null
+      - name: utm_source_norm
+        data_tests:
+          - not_null
+      - name: utm_medium_norm
+        data_tests:
+          - not_null

@@ -1,0 +1,132 @@
+version: 2
+models:
+  - name: stg_shopify_orders
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - unique
+      - name: financial_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [paid, partially_paid, partially_refunded, refunded, pending, voided]
+      - name: order_ts_local
+        data_tests:
+          - not_null
+      - name: subtotal
+        data_tests:
+          - not_null
+      - name: shipping
+        data_tests:
+          - not_null
+      - name: taxes
+        data_tests:
+          - not_null
+      - name: total
+        data_tests:
+          - not_null
+      - name: discount_amount
+        data_tests:
+          - not_null
+      - name: refunded_amount
+        data_tests:
+          - not_null
+
+  - name: stg_shopify_order_items
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [order_id, line_item_seq]
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_shopify_orders')
+                field: order_id
+      - name: line_item_seq
+        data_tests:
+          - not_null
+      - name: lineitem_quantity
+        data_tests:
+          - not_null
+      - name: lineitem_price
+        data_tests:
+          - not_null
+      - name: lineitem_discount
+        data_tests:
+          - not_null
+      - name: line_item_net
+        data_tests:
+          - not_null
+      - name: allocated_refund
+        data_tests:
+          - not_null
+
+  - name: stg_meta_ads
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [channel, date, campaign_id]
+    columns:
+      - name: channel
+        data_tests:
+          - not_null
+      - name: date
+        data_tests:
+          - not_null
+      - name: campaign_id
+        data_tests:
+          - not_null
+      - name: account_currency
+        data_tests:
+          - not_null
+      - name: spend
+        data_tests:
+          - not_null
+      - name: campaign_name
+        data_tests:
+          - not_null
+
+  - name: stg_google_ads
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [channel, date, campaign_id]
+    columns:
+      - name: channel
+        data_tests:
+          - not_null
+      - name: date
+        data_tests:
+          - not_null
+      - name: campaign_id
+        data_tests:
+          - not_null
+      - name: spend
+        data_tests:
+          - not_null
+      - name: campaign_name
+        data_tests:
+          - not_null
+      - name: campaign_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [Search, Shopping, Performance Max]
+      - name: impressions
+        data_tests:
+          - not_null
+      - name: clicks
+        data_tests:
+          - not_null
+      - name: conversions
+        data_tests:
+          - not_null
+      - name: platform_revenue
+        data_tests:
+          - not_null

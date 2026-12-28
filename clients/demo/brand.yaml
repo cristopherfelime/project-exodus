@@ -1,0 +1,69 @@
+# Contract version for this file; validated by exodus.config.BrandConfig (Pydantic v2).
+schema_version: "1.0.0"
+
+# Must equal the parent directory name under <clients_root>.
+client_slug: demo
+
+client:
+  display_name: "Solstice Botanics"
+  website: "https://solsticebotanics.example"
+  logo_path: null
+
+agency:
+  display_name: "Northstar Growth Studio"
+  logo_path: null
+  footer_text: "Prepared by Northstar Growth Studio | Confidential"
+  contact_label: "Your Northstar account team"
+
+currency: USD
+reporting_timezone: America/New_York
+
+reporting:
+  window_start: "2025-12"
+  window_end: "2026-11"
+  default_report_month: "2026-11"
+  comparison: mom
+
+theme:
+  font_stack: ["Carlito", "Liberation Sans", "Inter"]
+  colors:
+    primary: "#1F3A5F"
+    secondary: "#E8A33D"
+    accent: "#3C8D7A"
+    background: "#FFFFFF"
+    text: "#1A1A1A"
+    muted: "#6B7280"
+    rag_green: "#2E7D32"
+    rag_amber: "#F9A825"
+    rag_red: "#C62828"
+  chart_palette: ["#1F3A5F", "#E8A33D", "#3C8D7A", "#8E6C8A"]
+
+targets:
+  target_mer: 3.00
+  gross_margin_pct: 0.60
+  break_even_roas: null
+  max_refund_rate: 0.06
+  max_overlap_ratio: 1.50
+  target_ncac: 38.00
+  target_aov: 65.00
+  rag_tolerance_pct: 0.10
+
+attribution:
+  brand_terms: ["solstice", "solstice_botanics", "solsticebotanics"]
+  meta_attribution_setting: "7-day click or 1-day view"
+
+privacy:
+  customer_salt_env: EXODUS_CUSTOMER_SALT
+
+narrative:
+  mode: rules
+  llm:
+    provider: null
+    model: null
+    api_key_env: EXODUS_LLM_API_KEY
+    timeout_s: 30
+    max_retries: 1
+
+output:
+  deck_filename: "{client_slug}_{report_month}.pptx"
+  qa_png: true

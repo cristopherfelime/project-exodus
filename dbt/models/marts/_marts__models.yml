@@ -1,0 +1,73 @@
+version: 2
+models:
+  - name: mart_monthly_kpis
+    columns:
+      - name: report_month
+        data_tests:
+          - not_null
+          - unique
+
+  - name: mart_channel_matrix
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [report_month, channel]
+    columns:
+      - name: report_month
+        data_tests:
+          - not_null
+      - name: channel
+        data_tests:
+          - not_null
+
+  - name: mart_meta_campaigns
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [report_month, campaign_id]
+    columns:
+      - name: report_month
+        data_tests:
+          - not_null
+      - name: campaign_id
+        data_tests:
+          - not_null
+
+  - name: mart_google_campaigns
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [report_month, campaign_id]
+    columns:
+      - name: report_month
+        data_tests:
+          - not_null
+      - name: campaign_id
+        data_tests:
+          - not_null
+
+  - name: mart_product_refund_health
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [report_month, sku]
+    columns:
+      - name: report_month
+        data_tests:
+          - not_null
+      - name: sku
+        data_tests:
+          - not_null
+
+  - name: mart_dq_scorecard
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [report_month, check_id]
+    columns:
+      - name: report_month
+        data_tests:
+          - not_null
+      - name: check_id
+        data_tests:
+          - not_null

@@ -1,0 +1,50 @@
+version: 2
+models:
+  - name: int_orders_attributed
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - unique
+
+  - name: int_daily_channel_spend
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [channel, date, campaign_id]
+    columns:
+      - name: channel
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [meta, google]
+      - name: date
+        data_tests:
+          - not_null
+      - name: campaign_id
+        data_tests:
+          - not_null
+      - name: spend
+        data_tests:
+          - not_null
+
+  - name: int_daily_blended_metrics
+    columns:
+      - name: date
+        data_tests:
+          - not_null
+          - unique
+
+  - name: int_product_performance
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [report_month, sku]
+    columns:
+      - name: report_month
+        data_tests:
+          - not_null
+      - name: sku
+        data_tests:
+          - not_null

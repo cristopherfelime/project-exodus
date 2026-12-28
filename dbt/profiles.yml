@@ -1,0 +1,8 @@
+exodus:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('EXODUS_CLIENTS_ROOT', './clients') }}/{{ env_var('EXODUS_CLIENT_SLUG', 'demo') }}/warehouse/{{ env_var('EXODUS_CLIENT_SLUG', 'demo') }}.duckdb"
+      threads: 1
+      extensions: []

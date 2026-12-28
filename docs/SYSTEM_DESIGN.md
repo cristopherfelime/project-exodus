@@ -50,11 +50,13 @@ of the pipeline, never a hand-made mockup.
    with open-source tooling: Python 3.12+ via `uv`, DuckDB, `dbt-core` 1.x + `dbt-duckdb`,
    `python-pptx`, Matplotlib, LibreOffice, Poppler, Astro, and Cloudflare Workers Static
    Assets (free tier). No paid SaaS, no cloud warehouse, no mandatory LLM spend.
-3. **Privacy / synthetic-only boundary.** Git contains only deterministic synthetic demo
-   inputs (`clients/demo/brand.yaml`, `clients/demo/raw/`, `clients/demo/seeds/`). Real
-   client inputs live outside the repository or under the gitignored `clients_local/`.
-   Customer identity is reduced to a salted SHA-256 `customer_key` during pre-dbt ingest;
-   raw emails never enter Parquet, DuckDB, or marts.
+3. **Privacy / synthetic-only boundary.** Git contains only synthetic demo config, seed,
+   and compact wart samples (`clients/demo/brand.yaml`, `clients/demo/seeds/`,
+   `clients/demo/samples/`); full 12-month `clients/demo/raw/*.csv` files are gitignored
+   and regenerated deterministically by `exodus generate-demo`. Real client inputs live
+   outside the repository or under the gitignored `clients_local/`. Customer identity is
+   reduced to a salted SHA-256 `customer_key` during pre-dbt ingest; raw emails never enter
+   Parquet, DuckDB, or marts.
 4. **Per-client isolation.** Each `client_slug` owns its own config, raw files, Parquet
    snapshots, DuckDB file, and output folder. There is no shared multi-tenant database.
 5. **Pure SQL transforms.** dbt models are ANSI/DuckDB SQL only (no `dbt-duckdb` Python
@@ -184,11 +186,12 @@ project-exodus/
       001-dbt-engine.md
       002-pptx-engine.md
       003-narrative-byok-interface.md
-  clients/                          # committed: synthetic demo only
+  clients/                          # committed: synthetic demo config, seed & samples only
     demo/
       brand.yaml
-      raw/{shopify_orders.csv,meta_ads.csv,google_ads.csv}
       seeds/campaign_utm_map.csv
+      samples/{shopify_orders_sample.csv,meta_ads_sample.csv,google_ads_sample.csv}
+      raw/                          # gitignored: regenerated via `exodus generate-demo`
       warehouse/                    # gitignored runtime: demo.duckdb, dbt_target/
       parquet/{raw,marts}/          # gitignored runtime
       output/                       # gitignored runtime: payload JSON, .pptx, slides/
@@ -765,7 +768,7 @@ flowchart LR
 | Job | Trigger | Steps | Artifacts |
 | :--- | :--- | :--- | :--- |
 | `lint-test` | push, PR | `uv sync --frozen`, `uv run ruff check .`, `uv run ruff format --check .`, `uv run pytest -q tests/unit tests/contract` | - |
-| `pipeline` | after `lint-test` | `exodus generate-demo` then `git diff --exit-code clients/demo` (determinism), `exodus ingest`, `exodus run --narrative rules`, golden payload test, `exodus render` | `deck_payload_2026-11.json`, `demo_2026-11.pptx`, `dbt_target/run_results.json` |
+| `pipeline` | after `lint-test` | `exodus generate-demo` (determinism asserted via SHA-256 unit test + `git diff --exit-code clients/demo/brand.yaml clients/demo/seeds`), `exodus ingest`, `exodus run --narrative rules`, golden payload test, `exodus render` | `deck_payload_2026-11.json`, `demo_2026-11.pptx`, `dbt_target/run_results.json` |
 | `visual-qa` | after `pipeline` | apt install, `exodus qa-png`, page-count and non-blank assertions | `slides/slide-1.png` .. `slide-8.png` |
 | `site-build` | after `visual-qa` | copy PNGs to `site/public/slides/`, deck to `site/public/downloads/`, `npm ci --prefix site`, `npm --prefix site run build` | `site/dist/` |
 | `deploy` | `main` only, after `site-build` | `npx wrangler deploy` in `site/` with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from repo secrets, protected `production` environment | - |

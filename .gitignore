@@ -2,13 +2,15 @@
 AGENTS/
 
 # Per-client workspace isolation & privacy boundary
-# Only synthetic demo inputs and config are allowed in Git.
+# Only synthetic demo config, mapping seed, and compact wart samples are tracked in Git.
+# Full 12-month clients/demo/raw/*.csv files are generated deterministically via `exodus generate-demo`.
 clients/*
 !clients/demo/
 clients/demo/*
 !clients/demo/brand.yaml
-!clients/demo/raw/
 !clients/demo/seeds/
+!clients/demo/samples/
+clients/demo/raw/
 clients/demo/warehouse/
 clients/demo/parquet/
 clients/demo/output/
@@ -51,6 +53,7 @@ dbt/target/
 dbt/dbt_packages/
 dbt/logs/
 dbt/profiles.local.yml
+.user.yml
 
 # Node / Astro / Cloudflare Workers
 node_modules/

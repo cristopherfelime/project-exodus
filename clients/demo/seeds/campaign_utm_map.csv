@@ -1,0 +1,11 @@
+channel,platform_campaign_id,platform_campaign_name,utm_source_norm,utm_medium_norm,utm_campaign_norm,segment,notes
+meta,120210000000000101,SB - Prospecting - Advantage+ Shopping,meta,paid_social,sb_meta_asc_prospecting,Prospecting,Evergreen ASC prospecting
+meta,120210000000000102,SB - Prospecting - UGC Serum,meta,paid_social,sb_meta_ugc_serum,Prospecting,Evergreen UGC serum prospecting
+meta,120210000000000103,SB - Retargeting - DPA 30d,meta,paid_social,sb_meta_dpa_30d,Retargeting,30-day dynamic product retargeting
+meta,120210000000000104,Holiday 2025 - Gift Kits,meta,paid_social,holiday_2025_gift_kits,Seasonal,UTM includes pipe delimiter in holiday flight
+meta,120210000000000105,BFCM 2026 - Serum Launch,meta,paid_social,bfcm_serum_launch,Seasonal,UTM omits year and hyphen
+google,21000000001,SB_Brand_Search_Exact,google,cpc,sb_brand_search_exact,Brand,Exact match brand terms
+google,21000000002,SB_NonBrand_Search_Serum,google,cpc,sb_nonbrand_search_serum,Non-Brand,High-intent serum keywords
+google,21000000003,SB_NonBrand_Search_Skincare,google,cpc,nonbrand_skincare,Non-Brand,UTM renamed mid-flight to nonbrand-skincare
+google,21000000004,SB_Shopping_Standard,google,cpc,sb_shopping_standard,Shopping,Standard Shopping feed
+google,21000000005,SB_PMax_AllProducts,google,cpc,sb_pmax_allproducts,PMax,Performance Max full catalog

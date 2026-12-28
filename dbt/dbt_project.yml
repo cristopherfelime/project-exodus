@@ -1,0 +1,46 @@
+name: "exodus"
+profile: "exodus"
+config-version: 2
+version: "1.0.0"
+
+models:
+  exodus:
+    raw:
+      +materialized: view
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
+      +post-hook: "{{ export_mart_parquet() }}"
+
+data_tests:
+  +store_failures: true
+  +schema: dq_failures
+
+vars:
+  exodus_clients_root: "./clients"
+  exodus_client_slug: "demo"
+  exodus_report_month: "2026-11"
+  exodus_reporting_tz: "America/New_York"
+  exodus_brand_currency: "USD"
+  exodus_brand_terms: ["solstice", "solstice_botanics", "solsticebotanics"]
+  exodus_break_even_roas: 1.67
+
+  dq_line_item_recon_tolerance_pct: 0.005   # sum(line_item_net) == sum(order_subtotal) +-0.5%
+  dq_overlap_ratio_error_min: 0.0           # error below (impossible/broken negative ratio)
+  dq_overlap_ratio_error_max: 5.0           # error above (impossible/broken runaway ratio)
+  dq_overlap_ratio_warn_min: 0.8            # warn below (unusually low platform attribution)
+  dq_overlap_ratio_warn_max: 2.0            # warn above (extreme cross-channel over-attribution)
+  dq_overlap_ratio_warn: 1.5                # warn above (heavy platform over-attribution)
+  dq_spend_dod_swing_pct: 0.50              # warn on +-50% day-over-day
+  dq_spend_zscore_warn: 3.0                 # warn on > 3 sigma vs trailing window
+  dq_spend_zscore_window_days: 28
+  dq_spend_spike_error_multiple: 10         # error on >= 10x trailing median
+  dq_mer_warn_min: 0.5
+  dq_mer_warn_max: 10.0
+  dq_aov_deviation_pct: 0.40                # warn on +-40% vs trailing median
+  dq_aov_baseline_days: 28
+  dq_refund_rate_warn: 0.25                 # warn above 25%
+  dq_unmapped_share_warn: 0.15              # warn above 15% unmapped paid-UTM revenue share
